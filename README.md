@@ -43,7 +43,7 @@ word length n; this is OEIS [A396406](https://oeis.org/A396406). Then the growth
     cd lean/mathlib && lake exe cache get && lake build   # Mathlib import needs about 3+ GB of memory
     cd code/c2cert && cargo run --release   # needs FLINT >= 3
 
-The 32 `.lean` files in `lean/core/` and the 63 in `lean/mathlib/` (37 plus `M3Port/`) are byte-identical copies of files in the archive
-repository, release v12.10.6, on the same toolchains and the same Mathlib revision (c5ea003).
+The 32 `.lean` files in `lean/core/` and the 64 in `lean/mathlib/` (37 plus `M3Port/`) are byte-identical copies of files in the archive
+repository, release v12.10.7, on the same toolchains and the same Mathlib revision (c5ea003).
 `lean/core/` was rebuilt here: 897 MB peak, no errors.
-`lean/mathlib/` was not rebuilt here, to save about 10 GB of disk; it builds in the archive repository, release v12.10.6.
+`lean/mathlib/` was not rebuilt here, to save about 10 GB of disk; it builds in the archive repository, release v12.10.7.
