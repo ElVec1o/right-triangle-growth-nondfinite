@@ -24,11 +24,13 @@ word length n; this is OEIS [A396406](https://oeis.org/A396406). Then the growth
 
 ## Standing — read before citing
 
-- Every step of the proof has a written hand proof or a finite check, except two. The metric identity |g| = ℓ_R + 2c
-  is proved only in Lean. The explicit radius r > 1.3602 rests on two independent computer certificates; without
-  them, the hand argument gives the asymptotic with an unspecified r < β₂.
-- The Mathlib-free definitions in `lean/core/M3Defs.lean` are not formally linked to those in `lean/mathlib/`. They
-  were compared by hand and by enumeration, not by proof.
+- Every step of the proof has a written hand proof or a finite check. The metric identity |g| = ℓ_R + 2c has a hand
+  proof (Appendix A of the note) and a Lean proof (`RJMetricAll.metricAll`). The explicit radius r > 1.3602 rests on two
+  independent computer certificates; without them, the hand argument gives the asymptotic with an unspecified r < β₂.
+- The Mathlib-free definitions in `lean/core/M3Defs.lean` are formally linked to those of `CorrectedSpan`:
+  `lean/mathlib/M3Port/` proves each definition equal to its counterpart and states the assembly identity for the
+  Mathlib definitions (`M3Port.M3prime_exists_correctedSpan`; axioms propext, Classical.choice, Quot.sound only).
+  Not linked: the coefficient series of `M3Defs` are `Nat → Nat → Int` functions, not Mathlib power series.
 - The proof has been reviewed by AI referees only. **It has not been refereed by a person.** It was drafted with AI
   assistance.
 - The full research history, the other papers of the series and all side results are in the archive repository
@@ -41,7 +43,7 @@ word length n; this is OEIS [A396406](https://oeis.org/A396406). Then the growth
     cd lean/mathlib && lake exe cache get && lake build   # Mathlib import needs about 3+ GB of memory
     cd code/c2cert && cargo run --release   # needs FLINT >= 3
 
-The 31 `.lean` files in `lean/core/` and the 37 in `lean/mathlib/` are byte-identical copies of files in the archive
-repository, release v12.10.1, on the same toolchains and the same Mathlib revision (c5ea003).
+The 31 `.lean` files in `lean/core/` and the 57 in `lean/mathlib/` (37 plus `M3Port/`) are byte-identical copies of files in the archive
+repository, release v12.10.3, on the same toolchains and the same Mathlib revision (c5ea003).
 `lean/core/` was rebuilt here: 897 MB peak, no errors.
-`lean/mathlib/` was not rebuilt here, to save about 10 GB of disk; it builds in the archive repository.
+`lean/mathlib/` was not rebuilt here, to save about 10 GB of disk; it builds in the archive repository, release v12.10.3.

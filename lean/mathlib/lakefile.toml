@@ -1,5 +1,5 @@
 name = "FlagshipMathlib"
-defaultTargets = ["ConfigLoop", "ConfigMerge", "CorrectedSpan", "CostMerge", "CutComponents", "CycleMerge", "DataBuild", "EdgeData", "EltBridge", "EndData", "EndType", "FredholmMinor", "GramCasoratian", "GroupElt", "MarkedSite", "Mobius", "MobiusL1", "NoGapCutFree", "NoGapMerge", "NonDFinite", "ODEPoles", "OrbitCount", "PhiLipschitz", "QTrigIdentities", "RJLemmaJ", "RJMetricAll", "RJPhi", "RJShift", "Realisation", "SectionLadders", "SiteCost", "Telescope", "TrueLengthUpper", "TurnBuild", "WalkGraph", "WalkMerge", "WalkSupport"]
+defaultTargets = ["ConfigLoop", "ConfigMerge", "CorrectedSpan", "CostMerge", "CutComponents", "CycleMerge", "DataBuild", "EdgeData", "EltBridge", "EndData", "EndType", "FredholmMinor", "GramCasoratian", "GroupElt", "MarkedSite", "Mobius", "MobiusL1", "NoGapCutFree", "NoGapMerge", "NonDFinite", "ODEPoles", "OrbitCount", "PhiLipschitz", "QTrigIdentities", "RJLemmaJ", "RJMetricAll", "RJPhi", "RJShift", "Realisation", "SectionLadders", "SiteCost", "Telescope", "TrueLengthUpper", "TurnBuild", "WalkGraph", "WalkMerge", "WalkSupport", "M3Core", "M3PortChain", "M3Port"]
 
 [[require]]
 name = "mathlib"
@@ -116,3 +116,18 @@ name = "WalkMerge"
 
 [[lean_lib]]
 name = "WalkSupport"
+
+# The Mathlib-free M3 files that compile unchanged on v4.30, built in place from ../core.
+[[lean_lib]]
+name = "M3Core"
+srcDir = "../core"
+roots = ["M3Defs", "M3Span", "M3Sums", "M3Local", "M3Chain", "M3Split", "M3Junction", "M3Bij", "M3PS", "M3BulkEq", "M3Neumann"]
+
+# Ported M3 files (proof-level repairs only) and the formal link M3Defs <-> CorrectedSpan.
+[[lean_lib]]
+name = "M3PortChain"
+roots = ["M3Port.Card", "M3Port.ChainRec", "M3Port.ChainList", "M3Port.FirstStep", "M3Port.BulkSol", "M3Port.GF", "M3Port.Kinds", "M3Port.Vec", "M3Port.Paths", "M3Port.Tail", "M3Port.Ends", "M3Port.Junc", "M3Port.SecPM", "M3Port.Sec0", "M3Port.Link", "M3Port.Cfg", "M3Port.Prime"]
+
+[[lean_lib]]
+name = "M3Port"
+roots = ["M3Port.Agree", "M3Port.Values", "M3Port.Transport"]

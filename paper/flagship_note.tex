@@ -42,7 +42,7 @@
 
 \title{The growth series of the generic right-triangle reflection group\\
 is meromorphic in the unit disc, transcendental and not $D$-finite:\\
-a proof note, self-contained modulo the Lean theorem \texttt{metricAll}}
+a self-contained proof note}
 \author{Vico Bonfioli\thanks{Independent researcher. \texttt{vicobonfioli@gmail.com}.
 Code, data and Lean~4 files: \url{https://github.com/ElVec1o/pythagorean-reflection-sequence}.}}
 \date{December 2026}
@@ -62,7 +62,9 @@ provenance tag (hand proof, Lean declaration, finite rational check in Lean, or 
 certificate), and a \emph{Status} line records where a step was only sketched or mis-credited
 in the papers and how that was corrected (the corrections of 2026-12-10 are now in the papers too),
 or what remains a formalisation gap. External theorems are collected in Section~\ref{sec:imported}, and
-Section~\ref{sec:referee} lists what a referee has to check.
+Section~\ref{sec:referee} lists what a referee has to check. The note is self-contained: the metric
+identity $|g|=\ell_R+2c$ (the Lean theorem \texttt{metricAll}) is proved by hand in
+Appendix~\ref{app:metric}, with the Lean proof as a cross-check.
 \end{abstract}
 
 \paragraph{Disclosure.} This note was drafted with AI assistance from the papers
@@ -132,8 +134,9 @@ the independent re-certification \texttt{code/c2cert} (FLINT/Arb, 160-bit balls)
 \item The proof uses neither the junction-pairing theorem \textup{thm:RJ}, nor the gate, nor the
 amplitude estimate, nor any lower bound for $S_e$ at the travel poles obtained numerically.
 \item Known formalisation gaps (no mathematical gap is known): the Lean check of the assembly
-identity (Step~6) is for a Mathlib-free transcription of the definitions, not formally linked to
-the Mathlib development that proves the metric identity (Step~5); the passage from the Lean
+identity (Step~6) is for a Mathlib-free transcription of the definitions, formally linked to
+the Mathlib definitions of the metric identity by \texttt{M3Port.M3prime\_exists\_correctedSpan}
+(Step~5), but its coefficient series are Lean's own integer-valued functions, not Mathlib power series; the passage from the Lean
 model to the Cayley length in $W_{\mathrm{gen}}$, and from $W_{\mathrm{gen}}$ to plane isometries,
 are short hand steps (Steps~1--2); the analytic layer (Steps~8--23) is hand-proved apart from
 Lean fragments.
@@ -158,9 +161,9 @@ Step & Content & Here & Tag\\\midrule\endhead
 0 & Definitions; orbit count $=$ element count & Lemma~\ref{lem:orbit-element} & hand\\
 1 & $W_{\mathrm{gen}}\le\Pi\ltimes\Z[t^{\pm1}]$; evaluation at transcendental $\zeta$ is an isomorphism & Prop.~\ref{prop:Wgen} & hand\\
 2 & Lean model \texttt{Elt}; intertwining, injectivity, reachability; word length $=$ Cayley length & Thm.~\ref{thm:eltmodel}, Cor.~\ref{cor:cayley} & Lean + hand deduction\\
-3 & $|g|=\ell_R+2c$ for every element & Thm.~\ref{thm:metricAll} & Lean\\
+3 & $|g|=\ell_R+2c$ for every element & Thm.~\ref{thm:metricAll}, App.~\ref{app:metric} & hand + Lean\\
 4 & Classes of \texttt{Elt} $=\mathcal G$ & Lemma~\ref{M3:lem:classes} & hand\\
-5 & \texttt{M3Defs} $=$ \texttt{CorrectedSpan} definitions & \S\ref{sec:M3defs} & formalisation gap\\
+5 & \texttt{M3Defs} $=$ \texttt{CorrectedSpan} definitions & \S\ref{sec:M3defs} & LEAN (M3Port)\\
 6 & Assembly identity (M3$'$) & Thm.~\ref{thm:M3prime}, \S\ref{sec:M3proof} & hand + Lean (transcription)\\
 7 & $U=\mathcal W(x,x^2)$, $V=\mathcal W(x,1)$ & Cor.~\ref{cor:M3prime-growth} & hand\\
 8 & Operator layer: section identity, telescoping, cocycle, Fredholm, null space, Sherman--Morrison & \S\ref{sec:operators} & hand; Lean fragments\\
@@ -394,10 +397,12 @@ and $c=\texttt{cTrue}$ are the closed forms of Definition~\ref{def:closed}.
 
 \prov{Lean: \texttt{with\_mathlib/RJMetricAll.lean}, \texttt{metricAll} (via
 \texttt{PhiLipschitz.wordLength\_eq\_lRTrue\_add\_two\_cTrue}); definitions in
-\texttt{with\_mathlib/CorrectedSpan.lean}, \texttt{Realisation.lean}.}
-\status{This note gives no human-readable proof of Theorem~\ref{thm:metricAll}, and the papers give
-none that is complete (\cite[rem:metric-formula-status]{P1}); the note is self-contained modulo this
-Lean theorem. What a reader must check by hand is that the Lean definitions \texttt{lRTrue},
+\texttt{with\_mathlib/CorrectedSpan.lean}, \texttt{Realisation.lean}. Hand proof:
+Appendix~\ref{app:metric} (Theorem~\ref{ma:thm:main}).}
+\status{The papers give no complete human-readable proof (\cite[rem:metric-formula-status]{P1});
+Appendix~\ref{app:metric} supplies one, transcribed from \texttt{PhiLipschitz.lean}, so the note is
+self-contained and the Lean theorem \texttt{metricAll} serves as a cross-check. For that
+cross-check, a reader must also check that the Lean definitions \texttt{lRTrue},
 \texttt{cTrue} (\texttt{CorrectedSpan.lean}, \texttt{Realisation.lean}) and \texttt{wordLength}
 are Definition~\ref{def:closed} and the word length of \S\ref{sec:lean-model} (item~\ref{ref:defs} of
 Section~\ref{sec:referee}).}
@@ -459,12 +464,17 @@ relaxed realisations (that reading is open, \cite[rem:metric-formula-status]{P1}
 \status{The assembly identity (Step~6) is checked in Lean for the Mathlib-free transcription
 \texttt{lean/M3Defs.lean} of the definitions above, while Step~3 is proved for
 \texttt{with\_mathlib/CorrectedSpan.lean}. The two transcriptions are on different Lean
-toolchains (v4.13.0 and v4.30.0) and are not formally linked. Their formulas have been compared
-line by line ($\alpha,\beta,\Phi$, site, $\mu$, cut, occ, $A$, $B$, $\ell_R$, $c$, SF), and a
-pointwise comparison found no mismatch; this comparison was done by AI review and software, not
-by a person. This is a formalisation gap, not a mathematical one: the hand proof in
-\S\ref{sec:M3proof} is about Definition~\ref{def:closed} directly. \cite[proof of thm:model]{P2a}
-now states this gap explicitly, in the same terms; no formal link is attempted.}
+toolchains (v4.13.0 and v4.30.0) and are formally linked: \texttt{M3Defs.lean} compiles unchanged
+under v4.30.0, \texttt{M3Port/Agree.lean} and \texttt{M3Port/Values.lean} prove each definition
+($\alpha,\beta,\Phi$, site, $\mu$, cut, occ, $A$, $B$, $\ell_R$, $c$, SF) equal to its
+\texttt{CorrectedSpan}/\texttt{Realisation} counterpart, and
+\texttt{M3Port.M3prime\_exists\_correctedSpan} states the assembly identity for
+\texttt{CorrectedSpan.lRTrue}, \texttt{cTrue} on \texttt{EltBridge.Elt} (axioms \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}). Not linked: the coefficient series
+\texttt{Wp}, \texttt{Wm}, \texttt{W0}, \texttt{Pc} are Lean's own \texttt{Nat}$\to$\texttt{Nat}$\to$\texttt{Int}
+functions, not Mathlib power series, and the older forced-edge-$0$ span of \texttt{Realisation}
+(\texttt{PathData.A/B/lR}) is not covered. The hand proof in \S\ref{sec:M3proof} is about
+Definition~\ref{def:closed} directly.}
 
 \subsection{The assembly identity (Steps 6--7)}\label{sec:assembly-stmt}
 
@@ -2144,7 +2154,7 @@ $r=1.35970$).
 
 Steps 0--7 are either short hand arguments written out here (Lemma~\ref{lem:orbit-element},
 Proposition~\ref{prop:Wgen}, Corollary~\ref{cor:cayley}) or covered by Lean theorems whose statements
-match the text, apart from the formalisation gap of Step~5; Steps 18--20 are short deductions from cited theorems; Steps 21--22 rest on
+match the text (Step~5 via \texttt{M3Port}); Steps 18--20 are short deductions from cited theorems; Steps 21--22 rest on
 hand estimates whose rational inequalities are kernel-checked in Lean; Step 23 rests on two
 independent computer certificates. The load-bearing material that has been checked only by its
 author (with machine assistance) and not formally is the following. Page estimates refer to this
@@ -2155,9 +2165,11 @@ note.
 Definition~\ref{def:closed} $=$ the definitions \texttt{lRTrue}, \texttt{cTrue} and their ingredients
 in \texttt{with\_mathlib/CorrectedSpan.lean} and \texttt{Realisation.lean}, and \texttt{wordLength},
 \texttt{Gen}, \texttt{Reaches} in \texttt{EltBridge.lean} as described in \S\ref{sec:lean-model}. The
-metric identity (Theorem~\ref{thm:metricAll}) has no human-readable proof here; the note is
-self-contained modulo the Lean theorem \texttt{metricAll}, so its statement must be checked to say
-what the text says.
+metric identity (Theorem~\ref{thm:metricAll}) is proved by hand in Appendix~\ref{app:metric}
+(item~R9); for the Lean cross-check, the statement of \texttt{metricAll} must be checked to say
+what the text says, and likewise \texttt{M3Port.M3prime\_exists\_correctedSpan} and the equalities of
+\texttt{M3Port/Agree.lean}, \texttt{Values.lean}, which link these definitions to \texttt{M3Defs.lean}
+(the coefficient series there are not Mathlib power series).
 \item \textbf{The assembly identity, \S\ref{sec:assembly-stmt}--\S\ref{sec:M3proof}
 (pp.~\pageref{sec:assembly-stmt}--\pageref{M3:rem:W0regroup}; about 6 pages).} The decomposition of
 an element into chains and junctions (Lemmas~\ref{M3:lem:bij}--\ref{M3:lem:local}), the bulk and travel
@@ -2197,9 +2209,736 @@ does not check (their rational inequalities are in \texttt{Q1Bracket}, \texttt{P
 \texttt{GAsymBracket}); the short hand deductions of Lemma~\ref{lem:orbit-element} and
 Corollary~\ref{cor:cayley}, and the extension of Proposition~\ref{prop:Pitilde} to $x=-x_m$; and the
 validity of the two winding-number certificates of \S\ref{sec:cert}, for which the code is public.
+\item \textbf{The hand proof of the metric identity, Appendix~\ref{app:metric}
+(pp.~\pageref{app:metric}--\pageref{ma:sec:comp}; about 12 pages).} The Lipschitz bound for $s_1,s_2$
+(Proposition~\ref{ma:prop:s12}) and the $s_3$ case analysis (window movement, the four directions,
+invariance of $c$, Propositions~\ref{ma:prop:cs3}--\ref{ma:prop:ls3}); the descent case tree
+(Proposition~\ref{ma:prop:descent} and Lemmas~\ref{ma:lem:bdry}--\ref{ma:lem:trivial}); and the model
+bridge (Theorem~\ref{ma:thm:model}, Corollary~\ref{ma:cor:cayley}). Each lemma names the Lean
+declaration it transcribes, so this item can be checked against \texttt{PhiLipschitz.lean}.
 \end{enumerate}
 
-\noindent Total: about 20 pages of this note.
+\noindent Total: about 32 pages of this note (20 without the appendix of item~R9).
+
+\appendix
+%======================================================================
+\section{Hand proof of the metric identity}\label{app:metric}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\occ}{\mathrm{occ}}
+\newcommand{\site}{\mathrm{site}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\SF}{\mathrm{SF}}
+\newcommand{\one}{\mathtt{one}}
+\newcommand{\Ib}[1]{[\,#1\,]}
+
+This appendix gives a referee-checkable proof of Theorem~\ref{thm:metricAll} (the Lean theorem
+\lean{RJMetricAll.metricAll}): for every element $g$, the word length equals $\ell_R(g)+2c(g)$,
+with $\ell_R=\lean{lRTrue}$, $c=\lean{cTrue}$ the closed forms of Definition~\ref{def:closed}. The
+proof is a transcription of \lean{with\_mathlib/PhiLipschitz.lean} (with the definitions of
+\lean{CorrectedSpan.lean}, \lean{Realisation.lean}, \lean{MarkedSite.lean} and the $s_3$ lemmas of
+\lean{EltBridge.lean}); the Lean proof serves as a cross-check. It has two halves: the potential
+$\Upsilon=\ell_R+2c$ changes by at most $1$ along every generator (lower bound), and every
+non-identity element has a generator that lowers $\Upsilon$ (descent), which by induction on
+$\Upsilon$ yields a word of length $\Upsilon(g)$ (upper bound). We also write out the model bridge
+(the word length is the Cayley length in $W_{\mathrm{gen}}$). Each lemma names the Lean declaration
+it transcribes.
+
+\paragraph{Notation local to this appendix.} Labels carry the prefix \texttt{ma:}. The letters
+$A,B,E,S,I$ denote the window, edge set, site set and interior of an element (not the functions
+$A,B,E$ of \S\ref{sec:sep}); the potential is written $\Upsilon$ to avoid a clash with the vector
+$\Psi$ of the operator layer; $\Phi_s$ is the site quantity of Definition~\ref{def:closed}, and
+$\Phi(g)$ the affine map of Theorem~\ref{thm:eltmodel}; $\mu_j$, $\alpha_s$, $\beta_s$,
+$\occ$, $\SF$ are those of Definition~\ref{def:closed}. Primes denote quantities of the moved element.
+
+\subsection{Setting, statement and plan}\label{ma:sec:setting}
+
+\paragraph{Elements.} As in \S\ref{sec:closed} (Steps 4--5), an element is a tuple
+$g=(k,\varepsilon,\delta,d)$ with $k\in\Z$, $\varepsilon\in\{\pm1\}$, $\delta\in\{0,1\}$ and
+$d\colon\Z\to\Z$ of finite support with $d_j\equiv f_j\pmod 2$, where $f=f^{(k)}$ is the travel
+indicator: $f_j=1$ for $0\le j<k$, $f_j=-1$ for $k\le j<0$, $f_j=0$ otherwise. The Lean structure
+\lean{EltBridge.Elt} carries in addition a finite set \lean{supp} outside which $d=f=0$;
+\lean{SameElt} is equality of $(k,\varepsilon,\delta,d)$, and every quantity below is invariant
+under \lean{SameElt} (Lean: \lean{toPathData\_mu\_congr}, \lean{toPathData\_siteCost\_congr},
+\lean{toPathData\_cut\_congr}, \lean{occTrue\_congr}, \lean{ATrue\_congr}, \lean{BTrue\_congr},
+\lean{lRTrue\_congr}, \lean{ShieldFires\_congr}, \lean{cTrue\_congr}, \lean{PhiZ\_congr}). We therefore
+work with tuples throughout; this is Lemma~\ref{M3:lem:classes}.
+We write $\one=(0,1,0,0)$.
+
+\paragraph{Moves.} (Lean \lean{EltBridge.Elt.s1}, \lean{s2}, \lean{s3}.)
+\[
+s_1(k,\varepsilon,\delta,d)=(k,\varepsilon,1-\delta,d),\qquad
+s_2(k,\varepsilon,\delta,d)=(k,-\varepsilon,1-\delta,d),
+\]
+\[
+s_3(k,\varepsilon,\delta,d)=\begin{cases}(k+1,\ \varepsilon,\ 0,\ d-\varepsilon e_k),&\delta=1,\\
+(k-1,\ \varepsilon,\ 1,\ d+\varepsilon e_{k-1}),&\delta=0,\end{cases}
+\]
+with $e_j$ the indicator of edge $j$. For $s_3$ the \emph{crossed edge} is $p=k$ if $\delta=1$ and
+$p=k-1$ if $\delta=0$; note $p=\min(k,k')$ and $\max(k,k')=p+1$, where $k'$ is the new cursor.
+Primes denote quantities of $s_3g$ (or of $s_ig$ when clear). Each $s_i$ is an involution on
+tuples (Lean \lean{s1\_involutive}, \lean{s2\_involutive}, \lean{s3\_involutive}) and respects
+\lean{SameElt} (\lean{s1\_congr}, \lean{s2\_congr}, \lean{s3\_congr}).
+
+\paragraph{Word length.} $\mathrm{Gen}(a,b)$ means $b=s_ia$ for some $i$ (up to \lean{SameElt});
+\lean{Reaches}$(n,g)$ means $g$ is obtained from $\one$ by $n$ moves; $\mathrm{wordLength}(g)=
+\min\{n:\lean{Reaches}(n,g)\}$ (Lean uses $\inf$, so the statement carries reachability).
+$\mathrm{Gen}$ is symmetric because the moves are involutions (\lean{Gen\_symm}).
+
+\paragraph{Closed forms.} We recall Definition~\ref{def:closed}. Put
+$\occ(g)=\{j:d_j\ne0\ \text{or}\ f_j\ne0\}$ (finite),
+\[
+A=\min(\{0\}\cup\occ),\qquad B=\max(\{-1\}\cup\occ),
+\]
+(Lean \lean{occTrue}, \lean{ATrue}, \lean{BTrue}). Edges $E=\{A,\dots,B\}$ (possibly empty),
+sites $S=\{A,\dots,B+1\}$, interior sites $I=\{A+1,\dots,B\}$ (the open interval
+$(A,B+1)$). For a site $s$:
+\[
+\alpha_s=d_{s-1}-\Ib{s=0}+\varepsilon\Ib{s=k}\Ib{\delta=0},\quad
+\beta_s=d_s-\varepsilon\Ib{s=k}\Ib{\delta=1},\quad
+\Phi_s=f_{s-1}+\Ib{s=0}-\Ib{s=k}\Ib{\delta=0},
+\]
+$\site(s)=\max(|\alpha_s|,|\beta_s|)$, and $\cut(s)\iff\alpha_s=\beta_s=\Phi_s=0$. For an edge,
+$\mu_j=2$ if $d_j=f_j=0$ and $\mu_j=\max(|d_j|,|f_j|)$ otherwise. The boundary shield is
+$\SF(g)\iff k=0\wedge\delta=0\wedge(\forall j<0:d_j=0)\wedge(\exists j\ge0:d_j\ne0)$. Then
+\[
+\ell_R(g)=\sum_{j\in E}\mu_j+\sum_{s\in S}\site(s),\qquad
+c(g)=\#\{s\in I:\cut(s)\}+\Ib{\SF(g)\wedge\cut(0)} .
+\]
+(Lean \lean{SiteCost.PathData.alphaAt}, \lean{betaAt}, \lean{PhiAt}, \lean{siteCost},
+\lean{cut}, \lean{mu} in \lean{Realisation.lean}; \lean{lRTrue}, \lean{ShieldFires}, \lean{cTrue}
+in \lean{CorrectedSpan.lean}.) The \emph{potential} is
+\[
+\Upsilon(g)=\ell_R(g)+2c(g)\in\Z_{\ge0}\qquad(\text{Lean }\lean{PhiZ}).
+\]
+
+\begin{theorem}[metric identity]\label{ma:thm:main}
+Every element $g$ is reachable, and $\mathrm{wordLength}(g)=\ell_R(g)+2c(g)$.
+\end{theorem}
+\prov{Lean \lean{RJMetricAll.allReach}, \lean{RJMetricAll.metricAll}, via
+\lean{PhiLipschitz.reaches\_of\_phiZ} and \lean{PhiLipschitz.wordLength\_eq\_lRTrue\_add\_two\_cTrue}.}
+
+\paragraph{Plan.} \S\ref{ma:sec:elem} collects elementary facts. \S\ref{ma:sec:s12} and
+\S\ref{ma:sec:s3} prove $|\Upsilon(s_ig)-\Upsilon(g)|\le1$ (Proposition~\ref{ma:prop:lip}); \S\ref{ma:sec:lower}
+deduces $\mathrm{wordLength}\ge\Upsilon$. \S\ref{ma:sec:descent} proves the descent lemma
+(Proposition~\ref{ma:prop:descent}); \S\ref{ma:sec:upper} deduces reachability and
+$\mathrm{wordLength}\le\Upsilon$. \S\ref{ma:sec:model} is the model bridge.
+
+\begin{remark}[what is not used]\label{ma:rem:notused}
+The proof does not use paper1's \cite[thm:metric-formula]{P1} (that $\ell_R$ is a minimum over relaxed
+realisations), which remains open, nor the translation-metric theorem $\ell=\mathrm{TV}+2\cdot
+\mathrm{Steiner}$. Neither does it construct words explicitly: the word of length $\Upsilon(g)$ is
+produced by the descent lemma, read backwards (\S\ref{ma:sec:upper}). The files
+\lean{TrueLengthUpper}, \lean{NoGapCutFree}, \lean{NoGapMerge}, \lean{WalkMerge},
+\lean{CycleMerge}, \lean{ConfigMerge}, \lean{CostMerge}, \lean{CutComponents} are imported by
+\lean{EltBridge}/\lean{CorrectedSpan} for other purposes; no lemma of theirs enters the proof
+chain of \lean{metricAll}. The chain uses only the definitions and, from \lean{EltBridge.lean},
+\lean{siteCost\_eq\_of\_ne\_kstar}, \lean{s1\_siteCost\_kstar}, \lean{s2\_siteCost\_kstar},
+\lean{s3\_siteCost\_eq} (via \lean{s3\_alphaAt\_eq}, \lean{s3\_betaAt\_eq}), \lean{s3\_mu\_agree},
+\lean{s3\_A\_dist\_le\_one}, the \lean{travel\_succ/pred} lemmas, involutivity and congruence.
+\end{remark}
+
+%======================================================================
+\subsection{Elementary facts}\label{ma:sec:elem}
+
+\begin{lemma}[travel]\label{ma:lem:travel}
+(a) $f_j\in\{-1,0,1\}$; $f^{(k)}_k\in\{0,-1\}$ ($=-1$ iff $k<0$); $f^{(k)}_{k-1}\in\{0,1\}$
+($=1$ iff $k\ge1$); $f^{(k)}_{k-1}-f^{(k)}_k=\Ib{k\ne0}$. (b) $f^{(k+1)}$ and $f^{(k)}$ differ only at
+edge $k$, where $f^{(k+1)}_k=f^{(k)}_k+1$; $f^{(k-1)}$ and $f^{(k)}$ differ only at $k-1$, where
+$f^{(k-1)}_{k-1}=f^{(k)}_{k-1}-1$. (c) $f^{(0)}\equiv0$.
+\end{lemma}
+\begin{proof}Direct from the definition.\end{proof}
+\prov{Lean \lean{SiteCost.travel\_cases}, \lean{travel\_of\_kstar\_zero},
+\lean{travel\_self\_ne\_one}, \lean{travel\_pred\_ne\_neg\_one}, \lean{travel\_kstar\_pred\_sub\_kstar},
+\lean{EltBridge.Elt.travel\_succ\_at/\_ne}, \lean{travel\_pred\_at/\_ne}; all by unfolding and
+\lean{omega}.}
+
+\begin{lemma}[window]\label{ma:lem:window}
+(a) $A\le0$, $B\ge-1$, and $A\le k\le B+1$.
+(b) If $j<A$ or $j>B$ then $d_j=f_j=0$.
+(c) If $\occ\ne\varnothing$ and $A\ne0$ then $A=\min\occ\in\occ$; if $B\ne-1$ then $B=\max\occ\in\occ$.
+(d) If $\occ=\varnothing$ then $k=0$ and $d\equiv0$; then $A=0$, $B=-1$, $E=\varnothing$,
+$S=\{0\}$, $I=\varnothing$.
+\end{lemma}
+\begin{proof}(a) $A\le0\le B+1$ by the clamps. If $k>0$ then $f_{k-1}=1$, so $k-1\in\occ$ and
+$B\ge k-1$. If $k<0$ then $f_k=-1$, so $k\in\occ$ and $A\le k$. (b) Such $j$ is not in $\occ$.
+(c) Definition of the clamps. (d) If $k\ne0$ then edge $0$ ($k>0$) or edge $k$ ($k<0$) has
+$f\ne0$.\end{proof}
+\prov{Lean \lean{kstar\_mem\_corrected\_window}, \lean{neg\_one\_le\_BTrue}, \lean{atrue\_le\_zero},
+\lean{d\_eq\_zero\_of\_gt\_BTrue}, \lean{d\_eq\_zero\_of\_lt\_ATrue}, \lean{ATrue\_le}, \lean{le\_BTrue},
+\lean{ATrue\_mem\_occTrue\_of\_ne\_zero}, \lean{BTrue\_mem\_occTrue\_of\_ne\_neg\_one},
+\lean{occTrue\_g\_empty\_kstar\_zero}, \lean{occTrue\_g\_empty\_d\_zero}.}
+
+\begin{lemma}[a cut site is a zero-cost site]\label{ma:lem:cut}
+For every site $s$: $\cut(s)\iff\site(s)=0$.
+\end{lemma}
+\begin{proof}$\Rightarrow$ is clear. Conversely let $\alpha_s=\beta_s=0$. Since $\varepsilon\equiv1$
+and $d_{s-1}\equiv f_{s-1}\pmod2$, $\alpha_s=0$ gives
+$\Phi_s\equiv\alpha_s\equiv0\pmod 2$ (indeed $\Phi_s-\alpha_s=f_{s-1}-d_{s-1}+2\Ib{s=0}
+-(1+\varepsilon)\Ib{s=k}\Ib{\delta=0}$). Also $\Phi_s\in[-2,2]$. $\Phi_s=2$ needs $s=0$ and
+$f_{-1}=1$, impossible ($f_j=1$ only for $j\ge0$). $\Phi_s=-2$ needs $s=k$, $\delta=0$ and
+$f_{k-1}=-1$, impossible by Lemma~\ref{ma:lem:travel}(a). So $\Phi_s=0$.\end{proof}
+\prov{Lean \lean{cut\_iff\_siteCost\_zero}, \lean{filter\_cut\_eq\_filter\_siteCost\_zero}; the Lean proof
+unfolds and closes the finite case split with \lean{split\_ifs <;> omega}.}
+
+\begin{lemma}[parity at the cursor]\label{ma:lem:parity}
+$\alpha_k\equiv\beta_k\pmod2$.
+\end{lemma}
+\begin{proof}$\alpha_k-\beta_k=d_{k-1}-d_k-\Ib{k=0}+\varepsilon\equiv f_{k-1}-f_k-\Ib{k=0}+1=
+\Ib{k\ne0}-\Ib{k=0}+1\equiv0$.\end{proof}
+\prov{Lean \lean{alphaAt\_sub\_betaAt\_kstar}, \lean{alphaAt\_betaAt\_kstar\_parity}.}
+
+\begin{lemma}[the shield]\label{ma:lem:shield}
+(a) $\SF(g)\Rightarrow k=0,\ \delta=0,\ A=0$; hence $0\notin I$, and if $k\in I$ then $\neg\SF(g)$.
+(b) If $\SF(g)$ and $\cut(0)$ then $\varepsilon=1$, $d_0=d_{-1}=0$, so $(\alpha_0,\beta_0)=(0,0)$.
+(c) If $k=0$, $\delta=0$, $A=0$ and $\occ\ne\varnothing$ then $\SF(g)$.
+\end{lemma}
+\begin{proof}(a) With $k=0$, $f\equiv0$, and no deposit below $0$, so $\occ\subset\Z_{\ge0}$.
+(b) $\alpha_0=d_{-1}-1+\varepsilon=\varepsilon-1$ and $\beta_0=d_0$. (c) $j<0=A$ gives
+$d_j=0$ (Lemma~\ref{ma:lem:window}(b)); an element of $\occ$ is $\ge0$ and has $d\ne0$ since $f\equiv0$.
+\end{proof}
+\prov{Lean \lean{shieldFires\_ATrue\_zero}, \lean{ATrue\_eq\_zero\_of\_shieldFires},
+\lean{shield\_site\_not\_interior}, \lean{not\_shieldFires\_of\_interior},
+\lean{not\_shieldFires\_of\_kstar\_ne\_zero}, \lean{not\_shieldFires\_of\_delta\_true},
+\lean{shield\_cut\_pins}, \lean{shieldFires\_of\_kstar\_zero\_ATrue\_zero}.}
+
+\begin{lemma}\label{ma:lem:one}
+$\Upsilon(\one)=0$. More generally, if $k=0$ and $d\equiv0$ then $c(g)=0$ and
+$\Upsilon(g)=\site(0)=0,\ 1,\ 2$ according as $(\delta,\varepsilon)=(0,1)$, $\delta=1$,
+$(\delta,\varepsilon)=(0,-1)$.
+\end{lemma}
+\begin{proof}By Lemma~\ref{ma:lem:window}(d), $\ell_R=\site(0)$ and $I=\varnothing$; $\SF$ fails
+since $d\equiv0$. $\alpha_0=-1+\varepsilon\Ib{\delta=0}$, $\beta_0=-\varepsilon\Ib{\delta=1}$.\end{proof}
+\prov{Lean \lean{lRTrue\_one}, \lean{cTrue\_one}, \lean{PhiZ\_one}, \lean{trivial\_lRTrue\_eq\_siteCost0},
+\lean{trivial\_siteCost0\_val}, \lean{trivial\_PhiZ\_val}.}
+
+%======================================================================
+\subsection{The moves $s_1$ and $s_2$}\label{ma:sec:s12}
+
+\begin{lemma}[local effect]\label{ma:lem:s12local}
+Let $t\in\{s_1,s_2\}$. Then $\occ$, $A$, $B$, $E$, $S$, $I$ and all $\mu_j$ are unchanged, and
+$\alpha_s,\beta_s,\site(s),\cut(s)$ are unchanged for $s\ne k$. At $s=k$:
+\begin{itemize}[nosep]
+\item if $\delta=0$: $\alpha_k\mapsto\alpha_k-\varepsilon$ under both moves; $\beta_k\mapsto
+\beta_k-\varepsilon$ under $s_1$, $\beta_k+\varepsilon$ under $s_2$;
+\item if $\delta=1$: $\beta_k\mapsto\beta_k+\varepsilon$ under both moves; $\alpha_k\mapsto
+\alpha_k+\varepsilon$ under $s_1$, $\alpha_k-\varepsilon$ under $s_2$.
+\end{itemize}
+In particular $|\site_{tg}(k)-\site_g(k)|\le1$, and
+$\ell_R(tg)-\ell_R(g)=\site_{tg}(k)-\site_g(k)$.
+\end{lemma}
+\begin{proof}$t$ changes only $\varepsilon,\delta$, which enter only through the marker terms at
+$s=k$; $\cut$ at $s\ne k$ follows from Lemma~\ref{ma:lem:cut}. The formulas are immediate. Both
+coordinates move by $1$, so the max of absolute values moves by at most $1$; $k\in S$ by
+Lemma~\ref{ma:lem:window}(a).\end{proof}
+\prov{Lean \lean{CorrectedSpan.ATrue\_s1/s2}, \lean{BTrue\_s1/s2}, \lean{muSum\_s1/s2};
+\lean{EltBridge.siteCost\_eq\_of\_ne\_kstar}, \lean{s1\_siteCost\_kstar}, \lean{s2\_siteCost\_kstar};
+\lean{alphaAt\_s1\_kstar}, \lean{betaAt\_s1\_kstar}, \lean{alphaAt\_s2\_kstar}, \lean{betaAt\_s2\_kstar};
+\lean{siteSum\_sub\_eq\_at\_kstar\_s1/s2}, \lean{sum\_eq\_add\_diff\_of\_eq\_off},
+\lean{filter\_card\_eq\_add\_diff}.}
+
+\begin{lemma}[exchange]\label{ma:lem:exchange}
+For $c,c'\in\Z_{\ge0}$ with $|c'-c|\le1$: $\bigl|(c'-c)+2(\Ib{c'=0}-\Ib{c=0})\bigr|\le1$.
+\end{lemma}
+\begin{proof}If $c=c'$ the value is $0$; if neither is $0$ it is $\pm1$; $(c,c')=(0,1)$ gives
+$1-2=-1$ and $(1,0)$ gives $-1+2=1$.\end{proof}
+\prov{Lean \lean{exchange\_le\_one}, \lean{exchange\_sq\_le\_one}.}
+
+\begin{proposition}\label{ma:prop:s12}
+For $t\in\{s_1,s_2\}$, $|\Upsilon(tg)-\Upsilon(g)|\le1$.
+\end{proposition}
+\begin{proof}By Lemma~\ref{ma:lem:s12local} the interior counts of $g$ and $tg$ differ only through
+site $k$, and only if $k\in I$. Write $c_0=\site_g(k)$, $c_0'=\site_{tg}(k)$.
+
+\emph{Case $k\in I$.} By Lemma~\ref{ma:lem:shield}(a) neither $g$ nor $tg$ (same $k$, same $I$) has
+$\SF$. By Lemma~\ref{ma:lem:cut}, $c(tg)-c(g)=\Ib{c_0'=0}-\Ib{c_0=0}$, so
+$\Upsilon(tg)-\Upsilon(g)=(c_0'-c_0)+2(\Ib{c_0'=0}-\Ib{c_0=0})$; apply Lemma~\ref{ma:lem:exchange}.
+
+\emph{Case $k\notin I$, $k\ne0$.} No $\SF$ on either side and the interior counts agree, so
+$c$ is unchanged and $\Upsilon$ moves by $c_0'-c_0\in[-1,1]$.
+
+\emph{Case $k\notin I$, $k=0$.} The interior counts agree. Since $\SF$ requires $\delta=0$ and $t$
+flips $\delta$, at most one of the shield terms $\Ib{\SF(g)\wedge\cut_g(0)}$,
+$\Ib{\SF(tg)\wedge\cut_{tg}(0)}$ is $1$. If both are $0$, $\Upsilon$ moves by $c_0'-c_0$. If the first
+is $1$, Lemma~\ref{ma:lem:shield}(b) gives $(\alpha_0,\beta_0)=(0,0)$ and $\delta=0$, so by
+Lemma~\ref{ma:lem:s12local} $(\alpha_0,\beta_0)$ becomes $(-1,\mp1)$ and $c_0'=1$; $c$ drops by
+$1$, so $\Upsilon(tg)-\Upsilon(g)=1-2=-1$. If the second is $1$, apply this to $tg$ (with
+$t(tg)=g$): $\Upsilon(g)-\Upsilon(tg)=-1$.
+\end{proof}
+\prov{Lean \lean{phiZ\_dist\_le\_one\_s1} assembling \lean{phiZ\_dist\_le\_one\_s1\_interior},
+\lean{phiZ\_dist\_le\_one\_s1\_boundary\_ne\_zero}, \lean{phiZ\_dist\_le\_one\_s1\_boundary\_zero}
+(with \lean{interior\_filter\_s1\_eq}, \lean{cTrue\_s1\_eq\_of\_not\_interior\_ne\_zero},
+\lean{shield\_case\_delta}, \lean{siteCost\_s1\_zero\_of\_shield\_cut});
+same for $s_2$ (\lean{phiZ\_dist\_le\_one\_s2}, \ldots, \lean{shield\_case\_delta\_s2}).}
+\status{In the last sub-case Lean does not use the involution: it computes directly that, with
+$\delta=1$ and the shield firing after the move, $\site_g(0)=1$ and $\site_{tg}(0)=0$
+(\lean{shield\_cut\_pins\_s1\_after}, \lean{siteCost\_zero\_of\_shield\_cut\_s1\_after},
+\lean{shield\_case\_delta\_s1\_after}, and the $s_2$ versions, where the pin is $\varepsilon=-1$).
+The two arguments give the same value $+1$.}
+
+%======================================================================
+\subsection{The move $s_3$}\label{ma:sec:s3}
+
+Throughout, $g'=s_3g$, $p$ is the crossed edge, and $\occ',A',B',\ldots$ refer to $g'$.
+
+\begin{lemma}[conservation]\label{ma:lem:s3cons}
+For every site $s$: $\alpha'_s=\alpha_s$, $\beta'_s=\beta_s$, $\Phi'_s=\Phi_s$. Hence
+$\site'(s)=\site(s)$ and $\cut'(s)\iff\cut(s)$ for all $s$.
+\end{lemma}
+\begin{proof}Let $\delta=1$, so $k'=k+1$, $\delta'=0$, $d'=d-\varepsilon e_k$, and by
+Lemma~\ref{ma:lem:travel}(b) $f'=f+e_k$. Sites other than $k,k+1$ see none of the changes.
+At $s=k$: $\alpha_k=d_{k-1}-\Ib{k=0}=\alpha'_k$ (no marker term on either side, since $\delta=1$
+before and the marker is at $k+1$ after); $\beta_k=d_k-\varepsilon=d'_k=\beta'_k$; $\Phi_k=f_{k-1}+
+\Ib{k=0}=\Phi'_k$. At $s=k+1$: $\alpha'_{k+1}=d'_k-\Ib{k+1=0}+\varepsilon=\alpha_{k+1}$;
+$\beta'_{k+1}=d_{k+1}=\beta_{k+1}$; $\Phi'_{k+1}=f_k+1+\Ib{k+1=0}-1=\Phi_{k+1}$.
+The case $\delta=0$ is the same computation at sites $k-1,k$ (or: apply the case $\delta=1$ to
+$g'$, whose $\delta$ is $1$, and use $s_3g'=g$).\end{proof}
+\prov{Lean \lean{EltBridge.Elt.s3\_alphaAt\_eq}, \lean{s3\_betaAt\_eq}, \lean{s3\_PhiAt\_eq},
+\lean{s3\_siteCost\_eq}; \lean{PhiLipschitz.cut\_s3\_eq} (via Lemma~\ref{ma:lem:cut}). Lean proves both
+$\delta$ cases by direct computation.}
+
+\begin{lemma}[edges]\label{ma:lem:s3edges}
+(a) For $j\ne p$: $d'_j=d_j$, $f'_j=f_j$, $\mu'_j=\mu_j$, and $j\in\occ'\iff j\in\occ$.
+(b) $|\mu'_p-\mu_p|=1$.
+\end{lemma}
+\begin{proof}(a) Lemma~\ref{ma:lem:travel}(b). (b) The pair $(d_p,f_p)$ becomes
+$(d_p\mp\varepsilon,f_p\pm1)$, and by Lemma~\ref{ma:lem:travel}(a) exactly one of $f_p,f'_p$ is $0$.
+Let $(x,0)$ be the state with zero travel and $(y,\varphi)$ the other: $|\varphi|=1$,
+$|y-x|=1$, $x$ even, $y$ odd. Then $\mu(y,\varphi)=|y|$, while $\mu(x,0)=2$ if $x=0$ (and then
+$|y|=1$) and $|x|=|y|\pm1$ otherwise. In all cases the two values differ by exactly $1$.\end{proof}
+\prov{Lean \lean{s3\_mu\_agree}, \lean{occTrue\_agree\_true/false}, \lean{occTrue\_agree\_off\_p},
+\lean{mu\_dist\_one\_of\_occupied\_true/false}, \lean{mu\_dist\_one\_unconditional}; the Lean proofs
+of (b) split on the cases of $f_p$, $\varepsilon$, and the vacuum clause, closed by \lean{omega}.}
+
+\begin{lemma}[window movement]\label{ma:lem:s3window}
+(a) If $\occ=\varnothing$ then $k=0$, $d\equiv0$ and $\occ'=\{p\}$ with $p=0$ ($\delta=1$) or $p=-1$
+($\delta=0$). If $\occ'=\varnothing$ then $\occ=\{p\}$.
+(b) $|A'-A|\le1$ and $|B'-B|\le1$.
+(c) If $\occ,\occ'$ are both nonempty then $A'=A$ or $B'=B$.
+\end{lemma}
+\begin{proof}(a) $d'_p=\mp\varepsilon\ne0$ and $\occ'\setminus\{p\}=\occ\setminus\{p\}=\varnothing$. The
+second claim: $\occ\subset\{p\}$ by Lemma~\ref{ma:lem:s3edges}(a), and $\occ=\varnothing$ would
+force $\occ'=\{p\}$.
+
+(b) Let $X=\{0\}\cup\occ$, $X'=\{0\}\cup\occ'$; they agree off $p$. By Lemma~\ref{ma:lem:window}(a),
+$\min X=A\le k\le p+1$ and $\min X'=A'\le k'\le p+1$. If $\min X<p$, then $\min X\in X'$, so
+$\min X'\le\min X<p$, so $\min X'\ne p$ lies in $X$ and $\min X\le\min X'$; hence
+$\min X'=\min X$. Symmetrically, $\min X'<p$ would force $\min X'=\min X<p$. Otherwise
+($\min X\ge p$ and $\min X'\ge p$) both minima lie in $\{p,p+1\}$.
+The same argument with $\{-1\}\cup\occ$, maxima, and $B\ge k-1\ge p-1$, $B'\ge k'-1\ge p-1$
+gives $|B'-B|\le1$.
+
+(c) Suppose $\min\occ\ne\min\occ'$ and $\max\occ\ne\max\occ'$. The smaller minimum lies in
+only one of the sets, hence equals $p$; likewise the larger maximum equals $p$. So the set
+containing $p$ (only one does) has minimum and maximum $p$, i.e.\ is $\{p\}$, and the other is
+empty, a contradiction. Equal $\min\occ$ gives equal $A$; equal $\max\occ$ gives equal $B$.
+\end{proof}
+\prov{Lean \lean{occTrue\_s3\_singleton\_of\_g\_empty}, \lean{occTrue\_g\_singleton\_of\_s3\_empty},
+\lean{ATrue\_eq\_A} with \lean{EltBridge.s3\_A\_dist\_le\_one} (giving \lean{ATrue\_s3\_dist\_le\_one}),
+\lean{BTrue\_s3\_dist\_le\_one} (via \lean{BTrue\_le\_of\_bound}, \lean{occTrue\_s3\_subset},
+\lean{occTrue\_g\_subset}, \lean{p\_le\_kstar\_g}, \lean{p\_le\_kstar\_s3g}),
+\lean{min\_or\_max\_unchanged}.}
+
+\begin{lemma}[the four directions]\label{ma:lem:dirs}
+Assume $\occ,\occ'$ nonempty and the window moves. Exactly one end moves, by $1$, and:
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}\toprule
+direction & $\delta$ & identification & deposit & excluded \\ \midrule
+$B'=B+1$ (B$+$) & $1$ & $p=k=B+1=B'$, $p\notin\occ$ & $d_k=0$ & $k'=0$\\
+$B'=B-1$ (B$-$) & $0$ & $p=k-1=B$, $p\notin\occ'$ & $d_{k-1}=-\varepsilon$ & $k=0$\\
+$A'=A+1$ (A$+$) & $1$ & $p=k=A$, $p\notin\occ'$ & $d_k=\varepsilon$ & $k=0$\\
+$A'=A-1$ (A$-$) & $0$ & $p=k-1=A'$, $p\notin\occ$ & $d_{k-1}=0$ & $k'=0$\\ \bottomrule
+\end{tabular}\end{center}
+That is: the other value of $\delta$ is impossible for each direction, and so is the listed
+value of the cursor.
+\end{lemma}
+\begin{proof}\emph{Identification.} (B$+$) $B'=B+1\ge0$, so $B'=\max\occ'$; if $\max\occ'\ne p$ it lies
+in $\occ$ and $B\ge B'$. So $p=B'$, and $p\notin\occ$ (else $\occ=\occ'$ and $B=B'$); thus
+$d_p=f_p=0$. (B$-$), (A$\pm$) are the same argument with the roles of $g,g'$ or of min/max
+exchanged. The deposit column: in B$-$ and A$+$, $p\notin\occ'$ gives $d'_p=0$, i.e.
+$d_p=\mp(\mp\varepsilon)$ as listed.
+
+\emph{Wrong $\delta$.} B$+$ with $\delta=0$: $k=p+1=B+2>B+1$, contradicting
+Lemma~\ref{ma:lem:window}(a). A$-$ with $\delta=1$: $k=p=A-1<A$. B$-$ with $\delta=1$:
+$k'=k+1=B+1=B'+2$. A$+$ with $\delta=0$: $k'=k-1=p=A=A'-1$. Each contradicts
+Lemma~\ref{ma:lem:window}(a) for $g$ or $g'$.
+
+\emph{Excluded cursors.} B$+$, $k'=0$: $p=k=-1=B'$, so $B=-2<-1$. B$-$, $k=0$: $p=-1=B$, so
+$B'=-2$. A$+$, $k=0$: $d_0=\varepsilon$ is odd but $f_0=0$, against parity. A$-$, $k'=0$: $d'_0=d_0+
+\varepsilon=\varepsilon$ is odd but $f'_0=0$, against parity of $g'$.\end{proof}
+\prov{Lean \lean{crossed\_eq\_of\_Bincrease}, \lean{crossed\_not\_mem\_g\_of\_Bincrease},
+\lean{d\_crossed\_eq\_zero\_of\_Bincrease}, \lean{travel\_crossed\_eq\_zero\_of\_Bincrease} and the
+analogues \lean{\_Adecrease}, \lean{\_Bdecrease} (\lean{d\_new\_crossed\_eq\_zero\_of\_Bdecrease}),
+\lean{\_Aincrease}; \lean{not\_Bincrease\_of\_delta\_false}, \lean{not\_Adecrease\_of\_delta\_true},
+\lean{not\_Bdecrease\_of\_delta\_true}, \lean{not\_Aincrease\_of\_delta\_false};
+\lean{not\_Bincrease\_at\_s3g\_kstar\_zero}, \lean{not\_Bdecrease\_at\_g\_kstar\_zero},
+\lean{not\_Aincrease\_at\_g\_kstar\_zero}, \lean{not\_Adecrease\_at\_s3g\_kstar\_zero}.}
+
+\begin{proposition}[$c$ is $s_3$-invariant]\label{ma:prop:cs3}
+$c(s_3g)=c(g)$.
+\end{proposition}
+\begin{proof}Cut status is the same at every site (Lemma~\ref{ma:lem:s3cons}), so only the
+intervals $I,I'$ and the shield terms matter.
+
+\emph{(E1) $\occ=\varnothing$.} $c(g)=0$ (Lemma~\ref{ma:lem:one}); $\occ'=\{p\}$ gives $A'=B'=p$,
+$I'=\varnothing$, and $k'=\pm1$ so no shield: $c(g')=0$. \emph{(E2) $\occ'=\varnothing$.} Apply (E1)
+to $g'$.
+
+\emph{(W) window unchanged.} $\SF(g)$ is impossible: it gives $A=0$, $k=0$, $\delta=0$, hence
+$k'=-1$ and $f'_{-1}=-1$, so $A'\le-1$. $\SF(g')$ is impossible symmetrically ($\delta=1$, $k=-1$,
+$f_{-1}=-1$, $A\le-1<0=A'$). So $c(g')=c(g)$.
+
+\emph{(B$+$)} ($\delta=1$, $k'\ne0$). $I'=I\cup\{k\}$ and $\beta_k=d_k-\varepsilon=-\varepsilon\ne0$, so
+$k$ is not cut. No shield ($\delta=1$; $k'\ne0$).
+\emph{(B$-$)} ($\delta=0$, $k\ne0$). $I'=I\setminus\{k-1\}$ (note $A'=A$, since only one end moves, and $A'\le B'$ whenever
+$\occ'\ne\varnothing$; so $A\le B'=B-1$),
+and $\beta_{k-1}=d_{k-1}=-\varepsilon\ne0$. No shield ($k\ne0$; $\delta'=1$).
+\emph{(A$+$)} ($\delta=1$, $k'\ne0$). $I'=I\setminus\{k+1\}$, and $\alpha_{k+1}=d_k-\Ib{k+1=0}=
+\varepsilon\ne0$. No shield ($\delta=1$; $k'\ne0$).
+\emph{(A$-$)} ($\delta=0$, $k\ne0$). $I'=I\cup\{k\}$, and $\alpha_k=d_{k-1}+\varepsilon=\varepsilon\ne0$.
+No shield ($k\ne0$; $\delta'=1$).
+
+\emph{(A$-$) with $k=0$.} Then $A=k=0$ and $\SF(g)$ holds by Lemma~\ref{ma:lem:shield}(c);
+$I'=I\cup\{0\}$ and $k'=-1$, so $c(g')=\#\cut(I)+\Ib{\cut(0)}=c(g)$.
+\emph{(A$+$) with $k'=0$.} Then $k=-1=A$, $A'=0$, and $\SF(g')$ holds by
+Lemma~\ref{ma:lem:shield}(c) applied to $g'$; $I=I'\cup\{0\}$, $k=-1$, so
+$c(g)=\#\cut(I')+\Ib{\cut(0)}=c(g')$.
+
+By Lemma~\ref{ma:lem:dirs} the remaining combinations do not occur.\end{proof}
+\prov{Lean \lean{cTrue\_s3\_eq}, assembling \lean{cTrue\_s3\_eq\_of\_g\_empty},
+\lean{cTrue\_s3\_eq\_of\_s3g\_empty}, \lean{cTrue\_s3\_eq\_of\_window\_unchanged} (with
+\lean{shieldFires\_forces\_ATrue\_move}, \lean{shieldFires\_s3\_forces\_ATrue\_move}),
+\lean{cTrue\_s3\_eq\_of\_Bincrease\_delta\_true}, \lean{\_of\_Bdecrease\_delta\_false},
+\lean{\_of\_Aincrease\_delta\_true}, \lean{\_of\_Adecrease\_delta\_false} (with
+\lean{not\_cut\_kstar\_of\_delta\_true}, \lean{not\_cut\_kstarPred\_of\_delta\_false},
+\lean{not\_cut\_kstarSucc\_of\_delta\_true}, \lean{not\_cut\_kstar\_of\_delta\_false},
+\lean{card\_filter\_insert\_left/right}, \lean{ioo\_insert\_left/right}),
+\lean{cTrue\_s3\_eq\_of\_Adecrease\_delta\_false\_at\_kstar\_zero},
+\lean{cTrue\_s3\_eq\_of\_Aincrease\_delta\_true\_at\_kstar\_zero}.}
+\status{(E2) is proved in Lean by the mirror computation (\lean{cTrue\_s3\_eq\_of\_s3g\_empty},
+with $k=\mp1$), not via the involution; the emptiness of the intervals $(0,0)$, $(-1,-1)$ and
+$(0,1)\cap\Z\setminus\{\cdot\}$ there is checked by \lean{decide} on concrete finite sets.}
+
+\begin{proposition}[$\ell_R$ moves by exactly one]\label{ma:prop:ls3}
+$\ell_R(s_3g)-\ell_R(g)=\pm1$; precisely:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+case & $\ell_R(g')-\ell_R(g)$ & reason \\ \midrule
+(E1) $\occ=\varnothing$ & $+1$ & gain edge $p$ with $\mu'_p=1$; gain a site of cost $0$\\
+(E2) $\occ'=\varnothing$ & $-1$ & (E1) for $g'$\\
+(W) window unchanged & $\mu'_p-\mu_p=\pm1$ & $p\in E$; sites unchanged\\
+(B$+$) & $+1$ & gain edge $k$ ($\mu'_k=1$), gain site $k+1$ (cost $0$)\\
+(B$-$) & $-1$ & lose edge $k-1$ ($\mu_{k-1}=1$), lose site $k$ (cost $0$)\\
+(A$+$) & $-1$ & lose edge $k$ ($\mu_k=1$), lose site $k$ (cost $0$)\\
+(A$-$) & $+1$ & gain edge $k-1$ ($\mu'_{k-1}=1$), gain site $k-1$ (cost $0$)\\ \bottomrule
+\end{tabular}\end{center}
+\end{proposition}
+\begin{proof}By Lemmas~\ref{ma:lem:s3cons} and \ref{ma:lem:s3edges}(a), all edge terms off $p$ and all
+site terms agree; only the index sets and $\mu_p$ matter. In each window-moving case, the edge
+gained or lost is $p$ and has $|d|=1$ on the side where it is in the window, hence $\mu=1$
+(Lemma~\ref{ma:lem:dirs}: $d'_k=-\varepsilon$; $d_{k-1}=-\varepsilon$; $d_k=\varepsilon$;
+$d'_{k-1}=\varepsilon$). The site gained or lost has cost $0$:
+(B$+$) $\alpha_{k+1}=d_k-\Ib{k+1=0}=0$ since $d_k=0$ and $k=B+1\ge0$; $\beta_{k+1}=d_{k+1}=0$ as
+$k+1>B$.
+(B$-$) $\beta_k=d_k=0$ as $k>B$; $\alpha_k=d_{k-1}-\Ib{k=0}+\varepsilon=0$ since $k\ne0$.
+(A$+$) $\beta_k=d_k-\varepsilon=0$; $\alpha_k=d_{k-1}-\Ib{k=0}=0$ since $k-1<A$ and $k\ne0$.
+(A$-$) $\beta_{k-1}=d_{k-1}=0$; $\alpha_{k-1}=d_{k-2}-\Ib{k-1=0}=0$ since $k-2<A'$ and $k'\ne0$.
+(The $k\ne0$, $k'\ne0$ facts are the exclusions of Lemma~\ref{ma:lem:dirs}.)
+(E1) $k=0$, $d=0$: for $\delta=1$, $g'$ has window $E'=\{0\}$, $S'=\{0,1\}$, $\mu'_0=1$,
+$\site(1)=0$; for $\delta=0$, $E'=\{-1\}$, $S'=\{-1,0\}$, $\mu'_{-1}=1$, $\site(-1)=0$; while
+$\ell_R(g)=\site(0)$.
+(W) $p\in E$: for $\delta=1$, $A\le k=p$ and $k'=p+1\le B'+1=B+1$; for $\delta=0$, $A'=A\le k'=p$
+and $p=k-1\le B$. Apply Lemma~\ref{ma:lem:s3edges}(b).\end{proof}
+\prov{Lean \lean{lRTrue\_s3\_dist\_one}, assembling \lean{lRTrue\_s3\_eq\_of\_occTrue\_g\_empty}
+(\lean{\_delta\_true/false}, \lean{siteCost\_eq\_zero\_of\_occTrue\_empty\_ne\_zero},
+\lean{lRTrue\_eq\_siteCost\_zero\_of\_occTrue\_g\_empty}), \lean{lRTrue\_s3\_eq\_of\_occTrue\_s3g\_empty},
+\lean{lRTrue\_s3\_dist\_one\_of\_window\_unchanged} (\lean{crossed\_mem\_mu\_window\_of\_window\_unchanged}),
+\lean{lRTrue\_s3\_eq\_of\_Bincrease\_delta\_true} (\lean{mu\_s3g\_at\_crossed\_eq\_one\_of\_Bincrease},
+\lean{siteCost\_new\_eq\_zero\_of\_Bincrease}) and the analogues for B$-$, A$+$, A$-$ (primed versions
+discharge the cursor hypotheses by the exclusions).}
+\status{(E2) is again a mirror computation in Lean (\lean{lRTrue\_s3\_eq\_of\_occTrue\_s3g\_empty\_delta\_true/false}),
+not the involution.}
+
+\begin{corollary}\label{ma:cor:s3}
+$\Upsilon(s_3g)-\Upsilon(g)=\ell_R(s_3g)-\ell_R(g)\in\{\pm1\}$.
+\end{corollary}
+\prov{Lean \lean{phiZ\_dist\_le\_one\_s3}, \lean{phiZ\_s3\_eq\_lRTrue\_dist}.}
+
+\begin{proposition}[Lipschitz]\label{ma:prop:lip}
+If $\mathrm{Gen}(a,b)$ then $|\Upsilon(b)-\Upsilon(a)|\le1$.
+\end{proposition}
+\prov{Propositions~\ref{ma:prop:s12}, Corollary~\ref{ma:cor:s3}, class invariance. Lean
+\lean{phiZ\_dist\_le\_one\_of\_Gen}.}
+
+%======================================================================
+\subsection{The lower bound}\label{ma:sec:lower}
+
+\begin{proposition}\label{ma:prop:lower}
+If \lean{Reaches}$(n,g)$ then $\Upsilon(g)\le n$. Hence $\mathrm{wordLength}(g)\ge\ell_R(g)+2c(g)$ for
+every reachable $g$.
+\end{proposition}
+\begin{proof}Induction on $n$: $\Upsilon(\one)=0$ (Lemma~\ref{ma:lem:one}) and each step changes $\Upsilon$
+by at most $1$ (Proposition~\ref{ma:prop:lip}). Apply it with $n=\mathrm{wordLength}(g)$.\end{proof}
+\prov{Lean \lean{reaches\_phiZ\_abs\_le}, \lean{wordLength\_ge\_phiZ\_abs},
+\lean{wordLength\_ge\_lRTrue\_add\_two\_cTrue}.}
+
+%======================================================================
+\subsection{The descent lemma}\label{ma:sec:descent}
+
+\begin{proposition}[descent]\label{ma:prop:descent}
+If $g\ne\one$ then $\Upsilon(s_ig)<\Upsilon(g)$ for some $i\in\{1,2,3\}$; by
+Proposition~\ref{ma:prop:lip}, $\Upsilon(s_ig)=\Upsilon(g)-1$.
+\end{proposition}
+\prov{Lean \lean{exists\_descent\_unconditional} $=$ \lean{exists\_descent} ($k\ne0$) $+$
+\lean{exists\_descent\_kstar\_zero} ($k=0$).}
+
+We first isolate the tools; the case tree follows.
+
+\begin{lemma}[$c$ fixed under a cursor move]\label{ma:lem:cfixed}
+Let $t\in\{s_1,s_2\}$. Then $c(tg)=c(g)$ in each of the following situations:
+(a) $k\ne0$ and $k\notin I$;
+(b) $k$ is cut neither in $g$ nor in $tg$, and neither $\SF(g)\wedge\cut_g(0)$ nor
+$\SF(tg)\wedge\cut_{tg}(0)$ holds.
+Then $\Upsilon(tg)-\Upsilon(g)=\site_{tg}(k)-\site_g(k)$.
+\end{lemma}
+\begin{proof}Lemma~\ref{ma:lem:s12local}: interior counts can differ only at $k\in I$; under (a) no
+shield can fire ($k\ne0$).\end{proof}
+\prov{Lean \lean{cTrue\_s1\_eq\_of\_not\_interior\_ne\_zero}, \lean{cTrue\_s2\_eq\_of\_not\_interior\_ne\_zero};
+case (b) is inlined in each descent lemma below.}
+
+\begin{lemma}[choice of move]\label{ma:lem:choice}
+Let $t$ range over $\{s_1,s_2\}$. By Lemma~\ref{ma:lem:s12local}, one coordinate of
+$(\alpha_k,\beta_k)$ is \emph{forced} (moves by the same $\pm\varepsilon$ under both moves: $\alpha$
+if $\delta=0$, $\beta$ if $\delta=1$) and the other is \emph{free} (either sign can be chosen).
+Choosing the free sign to reduce $|\cdot|$ if it is non-zero, one of the two moves gives the
+free coordinate absolute value $|v|-1$ if $v\ne0$, and $1$ if $v=0$.
+\end{lemma}
+\begin{proof}Immediate from Lemma~\ref{ma:lem:s12local}.\end{proof}
+
+\begin{lemma}[boundary descents]\label{ma:lem:bdry}
+(R) If $\delta=1$ and $k=B+1$ then $\Upsilon(tg)=\Upsilon(g)-1$ for some $t\in\{s_1,s_2\}$.
+(L) If $\delta=0$, $k=A$ and $k\ne0$, the same holds.
+\end{lemma}
+\begin{proof}(R) $d_k=0$ ($k>B$), so $\beta_k=-\varepsilon$ is forced to $0$; by
+Lemma~\ref{ma:lem:parity} $\alpha_k$ is odd, so $\site(k)=|\alpha_k|\ge1$ and the free move gives
+$\site_{tg}(k)=|\alpha_k|-1$. For $c$: $k\notin I$. If $k\ne0$ use Lemma~\ref{ma:lem:cfixed}(a). If
+$k=0$ then $B=-1$, so $d_j=0$ for all $j\ge0$ and $\SF(tg)$ fails; $\SF(g)$ fails as $\delta=1$;
+interior counts agree. (L) $d_{k-1}=0$ ($k-1<A$), so $\alpha_k=\varepsilon$ is forced to $0$;
+$\beta_k$ is odd, $\site(k)=|\beta_k|$, and the free move gives $|\beta_k|-1$;
+Lemma~\ref{ma:lem:cfixed}(a).\end{proof}
+\prov{Lean \lean{betaAt\_kstar\_eq\_of\_right\_boundary}, \lean{siteCost\_descent\_right\_delta\_true},
+\lean{descent\_of\_Bincrease\_via\_s1\_or\_s2}, \lean{descent\_of\_Bincrease\_via\_s1\_or\_s2\_kstar\_zero};
+\lean{alphaAt\_kstar\_eq\_of\_left\_boundary}, \lean{siteCost\_descent\_left\_delta\_false},
+\lean{descent\_of\_Adecrease\_via\_s1\_or\_s2}. (Lean also proves \lean{siteCost\_descent\_left\_delta\_true}
+and \lean{\_right\_delta\_false}, which the final case tree does not use.)}
+
+\begin{lemma}[left boundary at the origin]\label{ma:lem:bdry0}
+If $\delta=0$, $k=A=0$ and $\occ\ne\varnothing$, then $\Upsilon(tg)=\Upsilon(g)-1$ for some $t$.
+\end{lemma}
+\begin{proof}$\SF(g)$ holds (Lemma~\ref{ma:lem:shield}(c)), $0\notin I$, $\alpha_0=\varepsilon-1$,
+$\beta_0=d_0$, and $\alpha_0$ is forced to $-1$.
+If $\cut(0)$: by the shield case of Proposition~\ref{ma:prop:s12}, $\Upsilon(s_1g)=\Upsilon(g)-1$.
+Otherwise the shield term of $g$ is $0$, and those of $s_ig$ vanish ($\delta=1$), so $c$ is
+fixed and $\Upsilon$ moves by the change of $\site(0)$. If $\varepsilon=1$: $\alpha_0=0$, so
+$\beta_0\ne0$ (not cut) and even, $|\beta_0|\ge2$; the free move gives $\max(1,|\beta_0|-1)=
+|\beta_0|-1$. If $\varepsilon=-1$: $\alpha_0=-2$; the free move gives $\max(1,|\beta_0|-1)$ or $1$,
+less than $\max(2,|\beta_0|)$.\end{proof}
+\prov{Lean \lean{descent\_of\_Adecrease\_delta\_false\_kstar\_zero}, with
+\lean{descent\_of\_shield\_case\_kstar\_zero}, \lean{alphaAt\_kstar\_eq\_of\_left\_boundary\_kstar\_zero},
+\lean{siteCost\_descent\_left\_delta\_false\_kstar\_zero\_eps\_pos},
+\lean{siteCost\_descent\_left\_delta\_false\_kstar\_zero},
+\lean{descent\_of\_Adecrease\_shield\_absent\_kstar\_zero\_eps\_neg}.}
+
+\begin{lemma}[shape of a $\mu$-ascent]\label{ma:lem:ascent}
+Suppose $\mu'_p=\mu_p+1$. (a) If $\delta=1$: $d_k\ne0$, $\beta_k\notin\{\pm1\}$ and
+$\beta_k\varepsilon\le0$. (b) If $\delta=0$ and $k\ne0$: $\alpha_k\notin\{\pm1\}$ and $\alpha_k
+\varepsilon\ge0$. (c) If $\delta=0$ and $k=0$: $\alpha_0\varepsilon\ge2$.
+\end{lemma}
+\begin{proof}(a) $p=k$, $(d_k,f_k)\mapsto(d_k-\varepsilon,f_k+1)$, $f_k\in\{0,-1\}$. If $f_k=0$,
+$d_k$ is even; $d_k=0$ would give $\mu:2\to1$; so $d_k\ne0$ and the ascent $|d_k-\varepsilon|=
+|d_k|+1$ means $d_k\varepsilon\le-2$, whence $\beta_k\varepsilon=d_k\varepsilon-1\le-3$. If
+$f_k=-1$, $d_k$ is odd; $d_k=\varepsilon$ gives $\mu:1\to2$ and $\beta_k=0$; otherwise the ascent
+means $d_k\varepsilon\le-1$ and $\beta_k\varepsilon\le-2$.
+(b) $p=k-1$, $(d,f)\mapsto(d+\varepsilon,f-1)$, $f_{k-1}\in\{0,1\}$, $\alpha_k=d_{k-1}+\varepsilon$.
+If $f=0$: $d\ne0$ even and $d\varepsilon\ge2$, so $\alpha_k\varepsilon\ge3$. If $f=1$: $d=-\varepsilon$
+gives $\alpha_k=0$; otherwise $d\varepsilon\ge1$ and $\alpha_k\varepsilon\ge2$.
+(c) $f_{-1}=0$, so $d_{-1}\varepsilon\ge2$ and $\alpha_0\varepsilon=d_{-1}\varepsilon-\varepsilon+1\ge2$.
+\end{proof}
+\prov{Lean \lean{d\_ne\_zero\_of\_mu\_ascent}, \lean{betaAt\_ne\_pm\_one\_of\_ascent\_true},
+\lean{betaAt\_sign\_of\_ascent\_true}, \lean{alphaAt\_ne\_pm\_one\_of\_ascent\_false},
+\lean{alphaAt\_sign\_of\_ascent\_false}, \lean{alphaAt\_ge\_two\_of\_ascent\_false\_kstar\_zero}; finite
+case splits closed by \lean{omega}.}
+
+\begin{lemma}[descent at a $\mu$-ascent with positive cost]\label{ma:lem:ascdesc}
+Under the hypotheses of Lemma~\ref{ma:lem:ascent}, if $\site(k)>0$ (automatic in case (c)),
+then $\Upsilon(tg)=\Upsilon(g)-1$ for some $t\in\{s_1,s_2\}$.
+\end{lemma}
+\begin{proof}Take $\delta=1$ (the case $\delta=0$ exchanges $\alpha,\beta$ and uses (b), (c)). The
+forced coordinate $\beta_k$ goes to $\beta_k+\varepsilon$, which is $\ne0$ and has absolute value
+$|\beta_k|-1$ if $|\beta_k|\ge2$ (sign condition) and $1$ if $\beta_k=0$. Let $m=\site(k)>0$.
+If $\beta_k=0$, $\alpha_k$ is even and non-zero, $m=|\alpha_k|\ge2$, and the free move gives
+$\max(|\alpha_k|-1,1)=m-1$. If $|\beta_k|\ge2$, the free move gives $\max(|\alpha_k|-1,|\beta_k|-1)
+=m-1$ if $\alpha_k\ne0$ and $\max(1,|\beta_k|-1)=m-1$ if $\alpha_k=0$. So $\site_{tg}(k)=m-1\ge1$
+(the forced coordinate is non-zero), and $k$ is cut neither before nor after
+(Lemma~\ref{ma:lem:cut}). The shield terms vanish: $\SF$ requires $k=0$, and then
+$\cut(0)=\cut(k)$ fails on both sides. Lemma~\ref{ma:lem:cfixed}(b) concludes.
+In case (c), $|\alpha_0|\ge2$ gives $m\ge2$.\end{proof}
+\prov{Lean \lean{siteCost\_descent\_of\_ascent\_true}, \lean{cut\_kstar\_false\_of\_ascent\_true},
+\lean{descent\_of\_ascent\_true} ($k\ne0$), \lean{descent\_of\_ascent\_true\_kstar\_zero\_pos};
+\lean{siteCost\_descent\_of\_ascent\_false}, \lean{cut\_kstar\_false\_of\_ascent\_false},
+\lean{descent\_of\_ascent\_false}; \lean{siteCost\_descent\_of\_ascent\_false\_kstar\_zero},
+\lean{siteCost\_ge\_two\_of\_ascent\_false\_kstar\_zero}, \lean{descent\_of\_ascent\_false\_kstar\_zero}.
+Lean derives only the strict decrease and gets equality from Proposition~\ref{ma:prop:lip}.}
+
+\begin{lemma}[zero cost at the cursor]\label{ma:lem:zero}
+(a) If $\site(k)=0$ and $k\in I$, then $\Upsilon(s_1g)=\Upsilon(g)-1$.
+(b) If $\occ,\occ'$ are nonempty, the window is unchanged by $s_3$, and $\site(k)=0$, then
+$k\in I$ when $k\ne0$, and also when $k=0$, $\delta=1$.
+\end{lemma}
+\begin{proof}(a) No shield on either side (Lemma~\ref{ma:lem:shield}(a)); the cost goes $0\to1$
+(Lemma~\ref{ma:lem:s12local}, both coordinates move by $1$) and the cut at $k$ is lost:
+$\Upsilon$ changes by $1-2=-1$.
+(b) $k\ne0$, $\delta=1$: $\beta_k=0$ gives $d_k=\varepsilon$, $\alpha_k=0$ gives $d_{k-1}=0$. So
+$k\in\occ$, $A\le k$, and $k<B+1$ since $d_{B+1}=0$. If $A=k$: $d_k$ odd forces $f_k=-1$, and
+then $d'_k=f'_k=0$, so $k\notin\occ'$; but $A'=A=k\ne0$ lies in $\occ'$
+(Lemma~\ref{ma:lem:window}(c)). $k\ne0$, $\delta=0$: $d_{k-1}=-\varepsilon$, so $A<k$ (else
+$d_{k-1}=0$) and $k-1\le B$; if $k-1=B$ then $f_{k-1}=1$, $d'_{k-1}=f'_{k-1}=0$, contradicting
+$B'=B\ne-1$, $B'\in\occ'$. $k=0$, $\delta=1$: $d_{-1}=1$, $d_0=\varepsilon$, so $A\le-1$, $B\ge0$.
+\end{proof}
+\prov{Lean \lean{siteCost\_s1\_eq\_one\_of\_zero}, \lean{descent\_of\_siteCost\_zero\_interior},
+\lean{descent\_of\_siteCost\_zero\_interior'}; \lean{kstar\_interior\_of\_siteCost\_zero\_ascent},
+\lean{kstar\_interior\_of\_siteCost\_zero\_ascent\_true\_kstar\_zero}.}
+\status{The sub-case $k=0$, $\delta=1$, $\site(0)=0$ is vacuous ($d_{-1}=1$ is odd while
+$f_{-1}=0$); Lean does not notice this and proves it as stated. Harmless.}
+
+\begin{lemma}[trivial class]\label{ma:lem:trivial}
+If $k=0$, $d\equiv0$ and $g\ne\one$, then $\Upsilon(s_1g)<\Upsilon(g)$ or $\Upsilon(s_2g)<\Upsilon(g)$.
+\end{lemma}
+\begin{proof}Lemma~\ref{ma:lem:one}: $(\delta,\varepsilon)=(1,1)\xrightarrow{s_1}\one$;
+$(1,-1)\xrightarrow{s_2}\one$; $(0,-1)\xrightarrow{s_1}(1,-1)$, value $2\to1$.\end{proof}
+\prov{Lean \lean{trivial\_descent}.}
+
+\begin{proof}[Proof of Proposition~\ref{ma:prop:descent}]
+Write $\Delta_3=\Upsilon(s_3g)-\Upsilon(g)$; by Corollary~\ref{ma:cor:s3} and Proposition~\ref{ma:prop:ls3}
+its sign is known in every case. The tree is:
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item $\occ=\varnothing$. Then $k=0$, $d\equiv0$: Lemma~\ref{ma:lem:trivial}. (For $k\ne0$ this
+case is empty by Lemma~\ref{ma:lem:window}(d).)
+\item $\occ\ne\varnothing=\occ'$: $\Delta_3=-1$ (E2).
+\item Both nonempty, window moves (Lemma~\ref{ma:lem:dirs}): B$-$ and A$+$ give $\Delta_3=-1$;
+B$+$ ($\delta=1$, $k=B+1$) uses Lemma~\ref{ma:lem:bdry}(R); A$-$ ($\delta=0$, $k=A$) uses
+Lemma~\ref{ma:lem:bdry}(L) if $k\ne0$ and Lemma~\ref{ma:lem:bdry0} if $k=0$.
+\item Both nonempty, window unchanged. If $\mu'_p=\mu_p-1$, $\Delta_3=-1$. If $\mu'_p=\mu_p+1$:
+when $\site(k)>0$, or $k=0$ and $\delta=0$, use Lemma~\ref{ma:lem:ascdesc}; when $\site(k)=0$
+(then $k\ne0$, or $k=0$ and $\delta=1$), Lemma~\ref{ma:lem:zero}(b) gives $k\in I$ and
+Lemma~\ref{ma:lem:zero}(a) concludes.\qedhere
+\end{enumerate}
+\end{proof}
+\prov{Lean \lean{exists\_descent} (via \lean{exists\_descent\_of\_not\_window\_unchanged\_ascent},
+\lean{mu\_ascent\_of\_lRTrue\_ascent\_window\_unchanged}, \lean{descent\_of\_Bdecrease},
+\lean{descent\_of\_Aincrease}, \lean{descent\_of\_s3g\_empty}) and \lean{exists\_descent\_kstar\_zero}
+(via \lean{descent\_of\_ascent\_true\_kstar\_zero}, \lean{descent\_of\_ascent\_false\_kstar\_zero},
+\lean{descent\_of\_Bincrease\_via\_s1\_or\_s2\_kstar\_zero},
+\lean{descent\_of\_Adecrease\_delta\_false\_kstar\_zero}, \lean{trivial\_descent}).}
+
+%======================================================================
+\subsection{The upper bound and the proof of Theorem~\ref{ma:thm:main}}\label{ma:sec:upper}
+
+\begin{proposition}\label{ma:prop:upper}
+For every $g$, \lean{Reaches}$(\Upsilon(g),g)$. Hence $g$ is reachable and
+$\mathrm{wordLength}(g)\le\Upsilon(g)$.
+\end{proposition}
+\begin{proof}Induction on $n=\Upsilon(g)\ge0$. If $g=\one$, \lean{Reaches}$(0,g)$ and $\Upsilon(g)=0$. If
+$g\ne\one$, Proposition~\ref{ma:prop:descent} gives $i$ with $\Upsilon(s_ig)=n-1$; in particular $n\ge1$
+(so $\Upsilon(g)=0$ forces $g=\one$). By induction \lean{Reaches}$(n-1,s_ig)$, and since
+$s_i(s_ig)=g$, $\mathrm{Gen}(s_ig,g)$, so \lean{Reaches}$(n,g)$.\end{proof}
+\prov{Lean \lean{reaches\_of\_phiZ\_aux}, \lean{reaches\_of\_phiZ}, \lean{Gen\_symm},
+\lean{reaches\_of\_reaches\_gen}, \lean{wordLength\_le\_lRTrue\_add\_two\_cTrue}.}
+
+\begin{proof}[Proof of Theorem~\ref{ma:thm:main}]Reachability and $\le$ by
+Proposition~\ref{ma:prop:upper}; $\ge$ by Proposition~\ref{ma:prop:lower}.\end{proof}
+
+\begin{remark}[the word]
+Unwinding the induction, a geodesic word for $g$ is obtained greedily: repeatedly apply a
+generator that lowers $\Upsilon$ (one exists by Proposition~\ref{ma:prop:descent}) until $\one$ is
+reached, and read the moves backwards. Every such greedy path is geodesic, since each step
+lowers $\Upsilon$ by exactly $1$ and $\Upsilon$ is a lower bound.
+\end{remark}
+
+%======================================================================
+\subsection{The model bridge}\label{ma:sec:model}
+
+Let $L=\Z[t^{\pm1}]$, $\sigma(P)(t)=P(t^{-1})$. For $g=(k,\varepsilon,\delta,d)$ put
+$D_g=\sum_jd_jt^j$ and let $\Phi(g)$ be the affine map
+$z\mapsto\varepsilon t^k\sigma^\delta(z)+(t-1)D_g$ of $L$. Let $x,y,h$ be
+$z\mapsto\sigma z$, $z\mapsto-\sigma z$, $z\mapsto t^{-1}\sigma z+1-t^{-1}$, and
+$W_{\mathrm{gen}}=\langle x,y,h\rangle$. Here $W_{\mathrm{gen}}$ is the group of
+Proposition~\ref{prop:Wgen} (Step~1; \cite[thm:deviation-general]{P1}, whose evaluation $t\mapsto\zeta$
+identifies it with $W_{\mathrm{univ}}$): an element $(\ell,P)\in\Pi\ltimes\Z[t^{\pm1}]$ is identified
+with the affine map $z\mapsto\ell\cdot z+P$ of $L$. This identification is an injective
+homomorphism (composition of affine maps is the semidirect-product law, and the map recovers $P$ at
+$z=0$ and then $\ell$ from the values at $1$ and $t$) and sends the generators $x,y,h$ of
+Proposition~\ref{prop:Wgen} to the affine maps $x,y,h$ above. Corollary~\ref{ma:cor:cayley} is
+proved for the group of affine maps; since the identification is faithful and sends generators to
+generators, Cayley lengths agree, and the statement transfers to $W_{\mathrm{gen}}\le
+\Pi\ltimes\Z[t^{\pm1}]$ and, by Proposition~\ref{prop:Wgen}, to $W_{\mathrm{univ}}$.
+
+\begin{theorem}\label{ma:thm:model}
+(a) $\Phi(s_1g)=\Phi(g)\circ x$, $\Phi(s_2g)=\Phi(g)\circ y$, $\Phi(s_3g)=\Phi(g)\circ h$.
+(b) $\Phi(g)=\Phi(g')$ implies $g=g'$ (as tuples). (c) Every $g$ is reachable.
+\end{theorem}
+\begin{proof}(a) $\Phi(g)(\sigma z)=\varepsilon t^k\sigma^{\delta+1}z+(t-1)D$, which is $\Phi(s_1g)$;
+with $-\sigma z$ the sign flips, giving $\Phi(s_2g)$. For $s_3$ with $\delta=1$:
+$\Phi(g)(hz)=\varepsilon t^k\sigma(t^{-1}\sigma z+1-t^{-1})+(t-1)D=\varepsilon t^{k+1}z+\varepsilon t^k(1-t)
++(t-1)D=\varepsilon t^{k+1}z+(t-1)(D-\varepsilon t^k)$, which is $\Phi(s_3g)$. With $\delta=0$:
+$\varepsilon t^k(t^{-1}\sigma z+1-t^{-1})+(t-1)D=\varepsilon t^{k-1}\sigma z+(t-1)(D+\varepsilon t^{k-1})$.
+(b) At $z=0$: $(t-1)D_g=(t-1)D_{g'}$, so $D_g=D_{g'}$ ($L$ is a domain) and $d=d'$. At $z=1$:
+$\varepsilon t^k=\varepsilon' t^{k'}$, so $k=k'$, $\varepsilon=\varepsilon'$. At $z=t$: $t^{\pm1}$
+distinguishes $\delta$. (c) Proposition~\ref{ma:prop:upper}.\end{proof}
+\prov{Lean \lean{RJPhi.intertwine\_s1}, \lean{intertwine\_s2}, \lean{intertwine\_s3} (via
+\lean{D\_s3\_true/false}), \lean{RJPhi.injective} (via \lean{monomial\_cancel}); (c)
+\lean{RJMetricAll.allReach}.}
+
+\begin{corollary}[word length is Cayley length]\label{ma:cor:cayley}
+$\Phi$ is a bijection from tuples onto $W_{\mathrm{gen}}$ with $\Phi(\one)=\mathrm{id}$, and
+$\mathrm{wordLength}(g)$ is the Cayley length of $\Phi(g)$ in $W_{\mathrm{gen}}$ with respect to
+$\{x,y,h\}$. Consequently the Cayley length in $W_{\mathrm{gen}}$ of $\Phi(g)$ is
+$\ell_R(g)+2c(g)$.
+\end{corollary}
+\begin{proof}The generators are involutions: $x^2=y^2=\mathrm{id}$ as $\sigma^2=\mathrm{id}$, and
+$h^2=\mathrm{id}$ since $t^{-1}\sigma(t^{-1}\sigma z+1-t^{-1})+1-t^{-1}=z+t^{-1}(1-t)+1-t^{-1}=z$.
+Hence every element of $W_{\mathrm{gen}}$ is a positive word in $x,y,h$, and Cayley length may be
+computed over positive words only. By (a) and induction, \lean{Reaches}$(n,g)$ makes $\Phi(g)$ a product of $n$
+generators, so by (c) $\Phi(g)\in W_{\mathrm{gen}}$ and its Cayley length is at most
+$\mathrm{wordLength}(g)$. Conversely, given a word $\gamma_1\cdots\gamma_n$, let $g_0=\one$ and
+$g_j=s_{i_j}g_{j-1}$ with $\gamma_j$ the generator of $s_{i_j}$; then \lean{Reaches}$(n,g_n)$ and
+$\Phi(g_n)=\gamma_1\cdots\gamma_n$. So $\Phi$ is onto, and if $\Phi(g)=\gamma_1\cdots\gamma_n$ then
+$g=g_n$ by (b), so $\mathrm{wordLength}(g)\le n$. Injectivity is (b). The last sentence is
+Theorem~\ref{ma:thm:main}.\end{proof}
+\prov{Hand, from Theorem~\ref{ma:thm:model} (as in Corollary~\ref{cor:cayley}).}
+
+%======================================================================
+\subsection{What is computation rather than argument}\label{ma:sec:comp}
+
+No step of the chain uses \lean{native\_decide}, \lean{sorry} or extra axioms
+(\lean{\#print axioms metricAll}: \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound},
+as recorded in the source; not re-run here). The automated steps are:
+\begin{itemize}[nosep]
+\item \lean{omega}/\lean{simp}/\lean{split\_ifs} closing finite case splits over
+$\varepsilon\in\{\pm1\}$, $\delta\in\{0,1\}$, $f\in\{-1,0,1\}$, the Iverson brackets, and the
+vacuum clause of $\mu$. Each such split is written out by hand above
+(Lemmas~\ref{ma:lem:cut}, \ref{ma:lem:s12local}, \ref{ma:lem:s3edges}(b), \ref{ma:lem:ascent},
+\ref{ma:lem:ascdesc}, \ref{ma:lem:bdry}, \ref{ma:lem:bdry0}).
+\item \lean{decide} on concrete finite sets: $\Z\cap(0,0)=\Z\cap(-1,0)=\varnothing$ in the empty-window
+cases of Proposition~\ref{ma:prop:cs3}, and $\mathtt{false}\ne\mathtt{true}$.
+\item \lean{Finset} bookkeeping (\lean{sum\_eq\_add\_diff\_of\_eq\_off}, \lean{filter\_card\_eq\_add\_diff},
+\lean{ioo\_insert\_left/right}, \lean{card\_filter\_insert\_left/right}): sums and counts change only
+at the indices where the summand or the index set changes.
+\end{itemize}
+Independently of Lean, a referee's small exhaustive check (breadth-first search from $\one$ to depth
+$14$, $3723$ elements, together with a box sweep of $34{,}884$ tuples) found the BFS distance equal to
+$\Upsilon$ everywhere.
+
 
 \begin{thebibliography}{99}\small
 \bibitem{GGK1990} I.~Gohberg, S.~Goldberg and M.~A.~Kaashoek, \emph{Classes of Linear Operators},
