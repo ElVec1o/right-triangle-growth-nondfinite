@@ -1,0 +1,118 @@
+name = "FlagshipMathlib"
+defaultTargets = ["ConfigLoop", "ConfigMerge", "CorrectedSpan", "CostMerge", "CutComponents", "CycleMerge", "DataBuild", "EdgeData", "EltBridge", "EndData", "EndType", "FredholmMinor", "GramCasoratian", "GroupElt", "MarkedSite", "Mobius", "MobiusL1", "NoGapCutFree", "NoGapMerge", "NonDFinite", "ODEPoles", "OrbitCount", "PhiLipschitz", "QTrigIdentities", "RJLemmaJ", "RJMetricAll", "RJPhi", "RJShift", "Realisation", "SectionLadders", "SiteCost", "Telescope", "TrueLengthUpper", "TurnBuild", "WalkGraph", "WalkMerge", "WalkSupport"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.30.0"
+
+[[lean_lib]]
+name = "ConfigLoop"
+
+[[lean_lib]]
+name = "ConfigMerge"
+
+[[lean_lib]]
+name = "CorrectedSpan"
+
+[[lean_lib]]
+name = "CostMerge"
+
+[[lean_lib]]
+name = "CutComponents"
+
+[[lean_lib]]
+name = "CycleMerge"
+
+[[lean_lib]]
+name = "DataBuild"
+
+[[lean_lib]]
+name = "EdgeData"
+
+[[lean_lib]]
+name = "EltBridge"
+
+[[lean_lib]]
+name = "EndData"
+
+[[lean_lib]]
+name = "EndType"
+
+[[lean_lib]]
+name = "FredholmMinor"
+
+[[lean_lib]]
+name = "GramCasoratian"
+
+[[lean_lib]]
+name = "GroupElt"
+
+[[lean_lib]]
+name = "MarkedSite"
+
+[[lean_lib]]
+name = "Mobius"
+
+[[lean_lib]]
+name = "MobiusL1"
+
+[[lean_lib]]
+name = "NoGapCutFree"
+
+[[lean_lib]]
+name = "NoGapMerge"
+
+[[lean_lib]]
+name = "NonDFinite"
+
+[[lean_lib]]
+name = "ODEPoles"
+
+[[lean_lib]]
+name = "OrbitCount"
+
+[[lean_lib]]
+name = "PhiLipschitz"
+
+[[lean_lib]]
+name = "QTrigIdentities"
+
+[[lean_lib]]
+name = "RJLemmaJ"
+
+[[lean_lib]]
+name = "RJMetricAll"
+
+[[lean_lib]]
+name = "RJPhi"
+
+[[lean_lib]]
+name = "RJShift"
+
+[[lean_lib]]
+name = "Realisation"
+
+[[lean_lib]]
+name = "SectionLadders"
+
+[[lean_lib]]
+name = "SiteCost"
+
+[[lean_lib]]
+name = "Telescope"
+
+[[lean_lib]]
+name = "TrueLengthUpper"
+
+[[lean_lib]]
+name = "TurnBuild"
+
+[[lean_lib]]
+name = "WalkGraph"
+
+[[lean_lib]]
+name = "WalkMerge"
+
+[[lean_lib]]
+name = "WalkSupport"

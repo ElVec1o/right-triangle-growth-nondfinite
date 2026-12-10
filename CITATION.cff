@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The growth series of the generic right-triangle reflection group is not D-finite"
+authors:
+  - given-names: Vico
+    family-names: Bonfioli
+    affiliation: "Independent researcher"
+    email: vicobonfioli@gmail.com
+abstract: >
+type: software
+version: 1.0.0
+date-released: 2026-12-10
+license-url: "https://github.com/ElVec1o/right-triangle-growth-nondfinite/blob/main/LICENSE.md"
+repository-code: "https://github.com/ElVec1o/right-triangle-growth-nondfinite"
+abstract: >-
+  Self-contained proof, with Lean checks and computer certificates, that the spherical growth series
+  of the generic right-triangle reflection group (OEIS A396406) is meromorphic on the unit disc with
+  infinitely many poles, transcendental, not D-finite, has the unit circle as natural boundary, and
+  growth rate 1.4916177871... Not yet refereed by a person.

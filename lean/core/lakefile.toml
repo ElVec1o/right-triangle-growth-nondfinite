@@ -1,0 +1,96 @@
+name = "FlagshipCore"
+defaultTargets = ["GAsymBracket", "M3Bij", "M3BulkEq", "M3BulkSol", "M3Card", "M3Cfg", "M3Chain", "M3ChainList", "M3ChainRec", "M3Defs", "M3Ends", "M3FirstStep", "M3GF", "M3Junc", "M3Junction", "M3Kinds", "M3Link", "M3Local", "M3Neumann", "M3PS", "M3Paths", "M3Prime", "M3Sec0", "M3SecPM", "M3Span", "M3Split", "M3Sums", "M3Tail", "M3Vec", "PossegBracket", "Q1Bracket"]
+
+
+[[lean_lib]]
+name = "GAsymBracket"
+
+[[lean_lib]]
+name = "M3Bij"
+
+[[lean_lib]]
+name = "M3BulkEq"
+
+[[lean_lib]]
+name = "M3BulkSol"
+
+[[lean_lib]]
+name = "M3Card"
+
+[[lean_lib]]
+name = "M3Cfg"
+
+[[lean_lib]]
+name = "M3Chain"
+
+[[lean_lib]]
+name = "M3ChainList"
+
+[[lean_lib]]
+name = "M3ChainRec"
+
+[[lean_lib]]
+name = "M3Defs"
+
+[[lean_lib]]
+name = "M3Ends"
+
+[[lean_lib]]
+name = "M3FirstStep"
+
+[[lean_lib]]
+name = "M3GF"
+
+[[lean_lib]]
+name = "M3Junc"
+
+[[lean_lib]]
+name = "M3Junction"
+
+[[lean_lib]]
+name = "M3Kinds"
+
+[[lean_lib]]
+name = "M3Link"
+
+[[lean_lib]]
+name = "M3Local"
+
+[[lean_lib]]
+name = "M3Neumann"
+
+[[lean_lib]]
+name = "M3PS"
+
+[[lean_lib]]
+name = "M3Paths"
+
+[[lean_lib]]
+name = "M3Prime"
+
+[[lean_lib]]
+name = "M3Sec0"
+
+[[lean_lib]]
+name = "M3SecPM"
+
+[[lean_lib]]
+name = "M3Span"
+
+[[lean_lib]]
+name = "M3Split"
+
+[[lean_lib]]
+name = "M3Sums"
+
+[[lean_lib]]
+name = "M3Tail"
+
+[[lean_lib]]
+name = "M3Vec"
+
+[[lean_lib]]
+name = "PossegBracket"
+
+[[lean_lib]]
+name = "Q1Bracket"

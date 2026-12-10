@@ -1,0 +1,7 @@
+target/
+.lake/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
