@@ -8,7 +8,7 @@ authors:
     email: vicobonfioli@gmail.com
 type: software
 doi: 10.5281/zenodo.25051694
-version: 1.1.0
+version: 1.1.1
 date-released: 2026-12-10
 license-url: "https://github.com/ElVec1o/right-triangle-growth-nondfinite/blob/main/LICENSE.md"
 repository-code: "https://github.com/ElVec1o/right-triangle-growth-nondfinite"
