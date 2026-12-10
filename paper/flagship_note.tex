@@ -139,8 +139,11 @@ the Mathlib definitions of the metric identity by \texttt{M3Port.M3prime\_exists
 (Step~5); its coefficient series are identified with Mathlib power series by \texttt{M3Port.elementSeries\_eq\_m3Series} and \texttt{M3Port.uSeries\_eq} ($U=\mathcal W(x,x^2)$ for the model's word length); the passage from the Lean
 model to the Cayley length in $W_{\mathrm{gen}}$ is also in Lean (\texttt{M3Port.cayleyLength\_Phi},
 \texttt{M3Port.phiCls\_bijective}, and \texttt{M3Port.growthSeries\_eq}: the growth series of
-$W_{\mathrm{gen}}$ equals $\mathcal W(x,x^2)$ as a Mathlib power series); only the passage from
-$W_{\mathrm{gen}}$ to plane isometries (Step~1) is a short hand step; the analytic layer (Steps~8--23) is hand-proved apart from
+$W_{\mathrm{gen}}$ equals $\mathcal W(x,x^2)$ as a Mathlib power series); so is the passage from
+$W_{\mathrm{gen}}$ to the plane group (Step~1): for transcendental $\zeta$ with $|\zeta|=1$,
+evaluation $t\mapsto\zeta$ is an injective homomorphism onto $W_{\mathrm{univ}}$ preserving
+Cayley length, and the growth series of $W_{\mathrm{univ}}$, defined directly from the three
+reflections of $\C$, equals $\mathcal W(x,x^2)$ (\texttt{M3Port.growthSeriesC\_eq}); the analytic layer (Steps~8--23) is hand-proved apart from
 Lean fragments.
 \end{itemize}
 
@@ -161,7 +164,7 @@ anything the papers only sketch or cite. Source labels refer to \cite{P1} (paper
 \toprule
 Step & Content & Here & Tag\\\midrule\endhead
 0 & Definitions; orbit count $=$ element count & Lemma~\ref{lem:orbit-element} & hand\\
-1 & $W_{\mathrm{gen}}\le\Pi\ltimes\Z[t^{\pm1}]$; evaluation at transcendental $\zeta$ is an isomorphism & Prop.~\ref{prop:Wgen} & hand\\
+1 & $W_{\mathrm{gen}}\le\Pi\ltimes\Z[t^{\pm1}]$; evaluation at transcendental $\zeta$ is an isomorphism & Prop.~\ref{prop:Wgen} & hand + Lean (\texttt{EvalZeta})\\
 2 & Lean model \texttt{Elt}; intertwining, injectivity, reachability; word length $=$ Cayley length & Thm.~\ref{thm:eltmodel}, Cor.~\ref{cor:cayley} & Lean (incl.\ \texttt{M3Port.cayleyLength\_Phi}) + hand\\
 3 & $|g|=\ell_R+2c$ for every element & Thm.~\ref{thm:metricAll}, App.~\ref{app:metric} & hand + Lean\\
 4 & Classes of \texttt{Elt} $=\mathcal G$ & Lemma~\ref{M3:lem:classes} & hand\\
