@@ -30,7 +30,7 @@ word length n; this is OEIS [A396406](https://oeis.org/A396406). Then the growth
 - The Mathlib-free definitions in `lean/core/M3Defs.lean` are formally linked to those of `CorrectedSpan`:
   `lean/mathlib/M3Port/` proves each definition equal to its counterpart and states the assembly identity for the
   Mathlib definitions (`M3Port.M3prime_exists_correctedSpan`; axioms propext, Classical.choice, Quot.sound only).
-  The coefficient series are linked to Mathlib power series: `M3Port.elementSeries_eq_m3Series` and `M3Port.uSeries_eq` (U = W(x,x²) as a `PowerSeries ℤ` identity for the model's word length; same axioms). Identifying model word length with Cayley length is a hand step.
+  The coefficient series are linked to Mathlib power series: `M3Port.elementSeries_eq_m3Series` and `M3Port.uSeries_eq` (U = W(x,x²) as a `PowerSeries ℤ` identity for the model's word length; same axioms). Model word length equals Cayley length in W_gen = ⟨R_x, R_y, R_h⟩ (`M3Port.cayleyLength_Phi`), and the growth series of W_gen equals W(x, x²) as a Mathlib power series (`M3Port.growthSeries_eq`). Only the passage from W_gen to plane isometries (evaluation at a transcendental ζ) is a hand step.
 - The proof has been reviewed by AI referees only. **It has not been refereed by a person.** It was drafted with AI
   assistance.
 - The full research history, the other papers of the series and all side results are in the archive repository
@@ -43,7 +43,7 @@ word length n; this is OEIS [A396406](https://oeis.org/A396406). Then the growth
     cd lean/mathlib && lake exe cache get && lake build   # Mathlib import needs about 3+ GB of memory
     cd code/c2cert && cargo run --release   # needs FLINT >= 3
 
-The 32 `.lean` files in `lean/core/` and the 59 in `lean/mathlib/` (37 plus `M3Port/`) are byte-identical copies of files in the archive
-repository, release v12.10.4, on the same toolchains and the same Mathlib revision (c5ea003).
+The 32 `.lean` files in `lean/core/` and the 61 in `lean/mathlib/` (37 plus `M3Port/`) are byte-identical copies of files in the archive
+repository, release v12.10.5, on the same toolchains and the same Mathlib revision (c5ea003).
 `lean/core/` was rebuilt here: 897 MB peak, no errors.
-`lean/mathlib/` was not rebuilt here, to save about 10 GB of disk; it builds in the archive repository, release v12.10.4.
+`lean/mathlib/` was not rebuilt here, to save about 10 GB of disk; it builds in the archive repository, release v12.10.5.

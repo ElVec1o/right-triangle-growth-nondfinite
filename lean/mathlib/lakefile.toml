@@ -1,5 +1,5 @@
 name = "FlagshipMathlib"
-defaultTargets = ["ConfigLoop", "ConfigMerge", "CorrectedSpan", "CostMerge", "CutComponents", "CycleMerge", "DataBuild", "EdgeData", "EltBridge", "EndData", "EndType", "FredholmMinor", "GramCasoratian", "GroupElt", "MarkedSite", "Mobius", "MobiusL1", "NoGapCutFree", "NoGapMerge", "NonDFinite", "ODEPoles", "OrbitCount", "PhiLipschitz", "QTrigIdentities", "RJLemmaJ", "RJMetricAll", "RJPhi", "RJShift", "Realisation", "SectionLadders", "SiteCost", "Telescope", "TrueLengthUpper", "TurnBuild", "WalkGraph", "WalkMerge", "WalkSupport", "M3Core", "M3PortChain", "M3Port", "M3ConvCore", "M3PortSeries"]
+defaultTargets = ["ConfigLoop", "ConfigMerge", "CorrectedSpan", "CostMerge", "CutComponents", "CycleMerge", "DataBuild", "EdgeData", "EltBridge", "EndData", "EndType", "FredholmMinor", "GramCasoratian", "GroupElt", "MarkedSite", "Mobius", "MobiusL1", "NoGapCutFree", "NoGapMerge", "NonDFinite", "ODEPoles", "OrbitCount", "PhiLipschitz", "QTrigIdentities", "RJLemmaJ", "RJMetricAll", "RJPhi", "RJShift", "Realisation", "SectionLadders", "SiteCost", "Telescope", "TrueLengthUpper", "TurnBuild", "WalkGraph", "WalkMerge", "WalkSupport", "M3Core", "M3PortChain", "M3Port", "M3ConvCore", "M3PortSeries", "CayleyLength", "CayleyGrowth"]
 
 [[require]]
 name = "mathlib"
@@ -140,3 +140,13 @@ roots = ["M3Conv"]
 [[lean_lib]]
 name = "M3PortSeries"
 roots = ["M3Port.PowerSeries", "M3Port.PowerSeriesU"]
+
+[[lean_lib]]
+name = "CayleyLength"
+roots = ["M3Port.CayleyLength"]
+
+# CayleyGrowth: Phi bijection onto W_gen; Cayley growth series of W_gen = uSeries = diagSubst m3Series.
+
+[[lean_lib]]
+name = "CayleyGrowth"
+roots = ["M3Port.CayleyGrowth"]
