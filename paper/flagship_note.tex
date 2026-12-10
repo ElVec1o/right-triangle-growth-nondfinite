@@ -136,7 +136,7 @@ amplitude estimate, nor any lower bound for $S_e$ at the travel poles obtained n
 \item Known formalisation gaps (no mathematical gap is known): the Lean check of the assembly
 identity (Step~6) is for a Mathlib-free transcription of the definitions, formally linked to
 the Mathlib definitions of the metric identity by \texttt{M3Port.M3prime\_exists\_correctedSpan}
-(Step~5), but its coefficient series are Lean's own integer-valued functions, not Mathlib power series; the passage from the Lean
+(Step~5); its coefficient series are identified with Mathlib power series by \texttt{M3Port.elementSeries\_eq\_m3Series} and \texttt{M3Port.uSeries\_eq} ($U=\mathcal W(x,x^2)$ for the model's word length); the passage from the Lean
 model to the Cayley length in $W_{\mathrm{gen}}$, and from $W_{\mathrm{gen}}$ to plane isometries,
 are short hand steps (Steps~1--2); the analytic layer (Steps~8--23) is hand-proved apart from
 Lean fragments.
@@ -165,7 +165,7 @@ Step & Content & Here & Tag\\\midrule\endhead
 4 & Classes of \texttt{Elt} $=\mathcal G$ & Lemma~\ref{M3:lem:classes} & hand\\
 5 & \texttt{M3Defs} $=$ \texttt{CorrectedSpan} definitions & \S\ref{sec:M3defs} & LEAN (M3Port)\\
 6 & Assembly identity (M3$'$) & Thm.~\ref{thm:M3prime}, \S\ref{sec:M3proof} & hand + Lean (transcription)\\
-7 & $U=\mathcal W(x,x^2)$, $V=\mathcal W(x,1)$ & Cor.~\ref{cor:M3prime-growth} & hand\\
+7 & $U=\mathcal W(x,x^2)$, $V=\mathcal W(x,1)$ & Cor.~\ref{cor:M3prime-growth} & hand + LEAN (U)\\
 8 & Operator layer: section identity, telescoping, cocycle, Fredholm, null space, Sherman--Morrison & \S\ref{sec:operators} & hand; Lean fragments\\
 9 & Meromorphic continuation of $\mathcal W$ & Lemma~\ref{lem:mero} & hand\\
 10 & $\det(I-\lambda\mathcal T)=\cos(\sqrt\lambda Z;q^2)$ & Thm.~\ref{thm:fredholm} & hand + Lean (minors)\\
@@ -483,9 +483,8 @@ under v4.30.0, \texttt{M3Port/Agree.lean} and \texttt{M3Port/Values.lean} prove 
 \texttt{CorrectedSpan}/\texttt{Realisation} counterpart, and
 \texttt{M3Port.M3prime\_exists\_correctedSpan} states the assembly identity for
 \texttt{CorrectedSpan.lRTrue}, \texttt{cTrue} on \texttt{EltBridge.Elt} (axioms \texttt{propext},
-\texttt{Classical.choice}, \texttt{Quot.sound}). Not linked: the coefficient series
-\texttt{Wp}, \texttt{Wm}, \texttt{W0}, \texttt{Pc} are Lean's own \texttt{Nat}$\to$\texttt{Nat}$\to$\texttt{Int}
-functions, not Mathlib power series, and the older forced-edge-$0$ span of \texttt{Realisation}
+\texttt{Classical.choice}, \texttt{Quot.sound}). The coefficient series are linked to Mathlib power series:
+\texttt{M3Port.elementSeries\_eq\_m3Series} (in \texttt{PowerSeries (Polynomial $\mathbb Z$)}) proves that the series counting \texttt{SameElt}-classes by \texttt{lRTrue}, \texttt{cTrue} equals the series built from \texttt{Wp}, \texttt{Wm}, \texttt{W0}, and \texttt{M3Port.uSeries\_eq} (in \texttt{PowerSeries $\mathbb Z$}, via \texttt{metricAll}) proves that the series counting classes by \texttt{EltBridge} word length equals its substitution $y\mapsto x^2$ (same axioms). Not linked: the older forced-edge-$0$ span of \texttt{Realisation}
 (\texttt{PathData.A/B/lR}) is not covered. The hand proof in \S\ref{sec:M3proof} is about
 Definition~\ref{def:closed} directly.}
 
@@ -545,7 +544,7 @@ $\Z[y][[x]]\to\Z[[x]]$, $y\mapsto x^2$, is well defined since $c(g)\le\ell_R(g)+
 (Lemma~\ref{M3:lem:conv}(a)).
 \end{proof}
 
-\prov{Hand (immediate from Steps 1--4 and 6) \src{paper2b cor:M3prime-growth}.} Note also, from
+\prov{Hand (immediate from Steps 1--4 and 6) \src{paper2b cor:M3prime-growth}. LEAN: \texttt{M3Port.uSeries\_eq} ($U=\mathcal W(x,x^2)$ as a Mathlib power-series identity for the model's word length; the identification with Cayley length is Step~2).} Note also, from
 Theorem~\ref{thm:metricAll}, $|g|\ge\ell_R(g)$ for every element; this is used in
 Corollary~\ref{cor:beta}.
 
@@ -2182,7 +2181,7 @@ metric identity (Theorem~\ref{thm:metricAll}) is proved by hand in Appendix~\ref
 (item~R9); for the Lean cross-check, the statement of \texttt{metricAll} must be checked to say
 what the text says, and likewise \texttt{M3Port.M3prime\_exists\_correctedSpan} and the equalities of
 \texttt{M3Port/Agree.lean}, \texttt{Values.lean}, which link these definitions to \texttt{M3Defs.lean}
-(the coefficient series there are not Mathlib power series).
+(and \texttt{M3Port.elementSeries\_eq\_m3Series}, \texttt{M3Port.uSeries\_eq} in \texttt{M3Port/PowerSeries.lean}, \texttt{PowerSeriesU.lean}, which identify the coefficient series with Mathlib power series and prove $U=\mathcal W(x,x^2)$ for the model's word length).
 \item \textbf{The assembly identity, \S\ref{sec:assembly-stmt}--\S\ref{sec:M3proof}
 (pp.~\pageref{sec:assembly-stmt}--\pageref{M3:rem:W0regroup}; about 6 pages).} The decomposition of
 an element into chains and junctions (Lemmas~\ref{M3:lem:bij}--\ref{M3:lem:local}), the bulk and travel

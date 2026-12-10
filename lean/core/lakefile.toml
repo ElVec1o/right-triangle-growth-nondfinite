@@ -1,5 +1,5 @@
 name = "FlagshipCore"
-defaultTargets = ["GAsymBracket", "M3Bij", "M3BulkEq", "M3BulkSol", "M3Card", "M3Cfg", "M3Chain", "M3ChainList", "M3ChainRec", "M3Defs", "M3Ends", "M3FirstStep", "M3GF", "M3Junc", "M3Junction", "M3Kinds", "M3Link", "M3Local", "M3Neumann", "M3PS", "M3Paths", "M3Prime", "M3Sec0", "M3SecPM", "M3Span", "M3Split", "M3Sums", "M3Tail", "M3Vec", "PossegBracket", "Q1Bracket"]
+defaultTargets = ["GAsymBracket", "M3Bij", "M3BulkEq", "M3BulkSol", "M3Card", "M3Cfg", "M3Chain", "M3ChainList", "M3ChainRec", "M3Defs", "M3Ends", "M3FirstStep", "M3GF", "M3Junc", "M3Junction", "M3Kinds", "M3Link", "M3Local", "M3Neumann", "M3PS", "M3Paths", "M3Prime", "M3Sec0", "M3SecPM", "M3Span", "M3Split", "M3Sums", "M3Tail", "M3Vec", "PossegBracket", "Q1Bracket", "M3Conv"]
 
 
 [[lean_lib]]
@@ -94,3 +94,6 @@ name = "PossegBracket"
 
 [[lean_lib]]
 name = "Q1Bracket"
+
+[[lean_lib]]
+name = "M3Conv"

@@ -1,5 +1,5 @@
 name = "FlagshipMathlib"
-defaultTargets = ["ConfigLoop", "ConfigMerge", "CorrectedSpan", "CostMerge", "CutComponents", "CycleMerge", "DataBuild", "EdgeData", "EltBridge", "EndData", "EndType", "FredholmMinor", "GramCasoratian", "GroupElt", "MarkedSite", "Mobius", "MobiusL1", "NoGapCutFree", "NoGapMerge", "NonDFinite", "ODEPoles", "OrbitCount", "PhiLipschitz", "QTrigIdentities", "RJLemmaJ", "RJMetricAll", "RJPhi", "RJShift", "Realisation", "SectionLadders", "SiteCost", "Telescope", "TrueLengthUpper", "TurnBuild", "WalkGraph", "WalkMerge", "WalkSupport", "M3Core", "M3PortChain", "M3Port"]
+defaultTargets = ["ConfigLoop", "ConfigMerge", "CorrectedSpan", "CostMerge", "CutComponents", "CycleMerge", "DataBuild", "EdgeData", "EltBridge", "EndData", "EndType", "FredholmMinor", "GramCasoratian", "GroupElt", "MarkedSite", "Mobius", "MobiusL1", "NoGapCutFree", "NoGapMerge", "NonDFinite", "ODEPoles", "OrbitCount", "PhiLipschitz", "QTrigIdentities", "RJLemmaJ", "RJMetricAll", "RJPhi", "RJShift", "Realisation", "SectionLadders", "SiteCost", "Telescope", "TrueLengthUpper", "TurnBuild", "WalkGraph", "WalkMerge", "WalkSupport", "M3Core", "M3PortChain", "M3Port", "M3ConvCore", "M3PortSeries"]
 
 [[require]]
 name = "mathlib"
@@ -131,3 +131,12 @@ roots = ["M3Port.Card", "M3Port.ChainRec", "M3Port.ChainList", "M3Port.FirstStep
 [[lean_lib]]
 name = "M3Port"
 roots = ["M3Port.Agree", "M3Port.Values", "M3Port.Transport"]
+
+[[lean_lib]]
+name = "M3ConvCore"
+srcDir = "../core"
+roots = ["M3Conv"]
+
+[[lean_lib]]
+name = "M3PortSeries"
+roots = ["M3Port.PowerSeries", "M3Port.PowerSeriesU"]
